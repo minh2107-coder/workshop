@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" fill="#ECFEFF"/>
+  <rect x="56" y="44" width="688" height="472" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M56 62 C56 52, 64 44, 74 44 H726 C736 44, 744 52, 744 62 V90 H56 V62 Z" fill="#F1F5F9"/>
+  <circle cx="86" cy="67" r="5" fill="#EF4444"/>
+  <circle cx="104" cy="67" r="5" fill="#F59E0B"/>
+  <circle cx="122" cy="67" r="5" fill="#10B981"/>
+
+  <!-- Video Player Area (8 Cols) -->
+  <rect x="92" y="114" width="406" height="248" rx="14" fill="#0F172A"/>
+  <circle cx="295" cy="230" r="34" fill="#4F46E5"/>
+  <polygon points="286,214 286,246 314,230" fill="#FFFFFF"/>
+  <rect x="118" y="328" width="354" height="8" rx="4" fill="#334155"/>
+  <rect x="118" y="328" width="224" height="8" rx="4" fill="#38BDF8"/>
+
+  <rect x="92" y="382" width="290" height="18" rx="6" fill="#0F172A"/>
+  <rect x="92" y="412" width="406" height="11" rx="4" fill="#64748B"/>
+  <rect x="92" y="434" width="320" height="11" rx="4" fill="#94A3B8"/>
+  <rect x="92" y="460" width="132" height="28" rx="8" fill="#4F46E5"/>
+
+  <!-- Syllabus Sidebar (4 Cols) -->
+  <rect x="520" y="114" width="188" height="374" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="538" y="136" width="124" height="12" rx="4" fill="#0F172A"/>
+  <rect x="538" y="168" width="152" height="44" rx="9" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="552" y="185" width="104" height="10" rx="4" fill="#4F46E5"/>
+  <rect x="538" y="224" width="152" height="44" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="552" y="241" width="110" height="10" rx="4" fill="#64748B"/>
+  <rect x="538" y="280" width="152" height="44" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="552" y="297" width="96" height="10" rx="4" fill="#64748B"/>
+  <rect x="538" y="336" width="152" height="44" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="552" y="353" width="116" height="10" rx="4" fill="#64748B"/>
+</svg>

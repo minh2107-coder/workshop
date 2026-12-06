@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" fill="#EEF2FF"/>
+  <rect x="56" y="44" width="688" height="472" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M56 62 C56 52, 64 44, 74 44 H726 C736 44, 744 52, 744 62 V90 H56 V62 Z" fill="#0F172A"/>
+  <circle cx="86" cy="67" r="5" fill="#EF4444"/>
+  <circle cx="104" cy="67" r="5" fill="#F59E0B"/>
+  <circle cx="122" cy="67" r="5" fill="#10B981"/>
+  <rect x="260" y="57" width="280" height="20" rx="10" fill="#1E293B"/>
+
+  <!-- Dark Studio Sidebar -->
+  <rect x="56" y="90" width="152" height="426" fill="#0F172A"/>
+  <rect x="76" y="116" width="94" height="14" rx="5" fill="#38BDF8"/>
+  <rect x="76" y="154" width="112" height="30" rx="8" fill="#4F46E5"/>
+  <rect x="76" y="200" width="96" height="10" rx="4" fill="#475569"/>
+  <rect x="76" y="226" width="104" height="10" rx="4" fill="#475569"/>
+  <rect x="76" y="252" width="82" height="10" rx="4" fill="#475569"/>
+  <rect x="76" y="278" width="98" height="10" rx="4" fill="#475569"/>
+
+  <!-- 3 KPI Cards -->
+  <rect x="230" y="114" width="152" height="84" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="248" y="132" width="66" height="9" rx="4" fill="#94A3B8"/>
+  <rect x="248" y="154" width="90" height="22" rx="6" fill="#4F46E5"/>
+
+  <rect x="398" y="114" width="152" height="84" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="416" y="132" width="66" height="9" rx="4" fill="#94A3B8"/>
+  <rect x="416" y="154" width="90" height="22" rx="6" fill="#0EA5E9"/>
+
+  <rect x="566" y="114" width="152" height="84" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="584" y="132" width="66" height="9" rx="4" fill="#94A3B8"/>
+  <rect x="584" y="154" width="90" height="22" rx="6" fill="#10B981"/>
+
+  <!-- Analytics Bar Chart -->
+  <rect x="230" y="216" width="320" height="176" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="250" y="236" width="120" height="11" rx="4" fill="#0F172A"/>
+  <rect x="262" y="316" width="26" height="56" rx="6" fill="#C7D2FE"/>
+  <rect x="304" y="290" width="26" height="82" rx="6" fill="#818CF8"/>
+  <rect x="346" y="266" width="26" height="106" rx="6" fill="#4F46E5"/>
+  <rect x="388" y="298" width="26" height="74" rx="6" fill="#7DD3FC"/>
+  <rect x="430" y="258" width="26" height="114" rx="6" fill="#0EA5E9"/>
+  <rect x="472" y="280" width="26" height="92" rx="6" fill="#10B981"/>
+
+  <!-- Radial Donut Card -->
+  <rect x="566" y="216" width="152" height="176" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="642" cy="298" r="42" stroke="#E2E8F0" stroke-width="14" fill="none"/>
+  <path d="M642 256 A42 42 0 1 1 604 316" stroke="#4F46E5" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <rect x="598" y="362" width="88" height="10" rx="4" fill="#64748B"/>
+
+  <!-- Data Table -->
+  <rect x="230" y="408" width="488" height="88" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="250" y="426" width="448" height="12" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="450" width="190" height="10" rx="4" fill="#475569"/>
+  <rect x="602" y="448" width="84" height="14" rx="7" fill="#ECFDF5"/>
+  <rect x="250" y="472" width="220" height="10" rx="4" fill="#94A3B8"/>
+  <rect x="602" y="470" width="84" height="14" rx="7" fill="#EEF2FF"/>
+</svg>

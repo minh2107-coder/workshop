@@ -4,6 +4,7 @@
     <HeroBanner
       @change-page="$emit('change-page', $event)"
       @open-project="$emit('open-project', $event)"
+      @open-booking="$emit('open-booking', $event)"
     />
 
     <!-- Dải công nghệ & tiêu chuẩn thực hành tại xưởng -->
@@ -19,6 +20,75 @@
             <span class="tech-pill"><span class="tech-dot" style="background: #8b5cf6" />Figma to Code</span>
             <span class="tech-pill"><span class="tech-dot" style="background: #ec4899" />Responsive UI</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minh chứng cộng đồng & đánh giá học viên -->
+    <section class="page-section social-proof-section">
+      <div class="container">
+        <div class="social-proof-header">
+          <div>
+            <span class="section-kicker">Cộng đồng WebCraft</span>
+            <h2 class="section-title">Được học viên lựa chọn để thực hành mỗi tuần</h2>
+          </div>
+          <div class="rating-summary" aria-label="Đánh giá trung bình 4.9 trên 5">
+            <div class="rating-stars" aria-hidden="true">★★★★★</div>
+            <strong>4.9/5</strong>
+            <span>đánh giá từ học viên</span>
+          </div>
+        </div>
+
+        <div class="grid-12 proof-grid">
+          <article class="proof-card col-4 col-md-6 col-sm-12">
+            <div class="proof-quote-mark" aria-hidden="true">“</div>
+            <div class="proof-stars" aria-label="5 trên 5 sao">★★★★★</div>
+            <blockquote>
+              Mentor chỉ ra chính xác lỗi layout và cách tách component. Sau buổi học, tôi có thêm một dự án portfolio hoàn chỉnh để demo.
+            </blockquote>
+            <div class="proof-person">
+              <span class="proof-avatar proof-avatar-indigo">TN</span>
+              <div>
+                <strong>Trần Ngọc</strong>
+                <span>Frontend Fresher · Học viên Cohort 08</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card col-4 col-md-6 col-sm-12">
+            <div class="proof-quote-mark" aria-hidden="true">“</div>
+            <div class="proof-stars" aria-label="5 trên 5 sao">★★★★★</div>
+            <blockquote>
+              Mình thích cách xưởng yêu cầu làm theo đặc tả thay vì copy code. Dự án SaaS Dashboard giúp mình tự tin hơn khi phỏng vấn.
+            </blockquote>
+            <div class="proof-person">
+              <span class="proof-avatar proof-avatar-cyan">MA</span>
+              <div>
+                <strong>Minh Anh</strong>
+                <span>UI Developer · Học viên Cohort 07</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card col-4 col-md-12">
+            <div class="proof-quote-mark" aria-hidden="true">“</div>
+            <div class="proof-stars" aria-label="5 trên 5 sao">★★★★★</div>
+            <blockquote>
+              Buổi Mentor Review rất cụ thể: màu sắc, spacing, responsive và accessibility đều được kiểm tra từng phần.
+            </blockquote>
+            <div class="proof-person">
+              <span class="proof-avatar proof-avatar-emerald">QH</span>
+              <div>
+                <strong>Quốc Huy</strong>
+                <span>Web Designer · Học viên Cohort 06</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="proof-note">
+          <span class="proof-note-dot" aria-hidden="true" />
+          Mỗi dự án đều có checklist kỹ thuật, tiêu chí UI và nhận xét Mentor trước khi đưa vào portfolio.
         </div>
       </div>
     </section>

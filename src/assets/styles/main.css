@@ -681,7 +681,29 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-bottom: 32px;
+  margin-bottom: 14px;
+}
+
+.hero-conversion-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.hero-conversion-check {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-tint-emerald);
+  color: var(--brand-emerald);
 }
 
 .hero-metrics {
@@ -1037,6 +1059,167 @@ a {
   font-size: 15px;
   color: var(--text-secondary);
   max-width: 620px;
+}
+
+/* ==========================================================================
+   Social Proof & Student Testimonials
+   ========================================================================== */
+
+.social-proof-section {
+  padding-top: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.social-proof-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.rating-summary {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  min-width: 210px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.rating-summary strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.rating-summary span {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.rating-stars,
+.proof-stars {
+  color: var(--brand-amber);
+  letter-spacing: 1px;
+}
+
+.rating-stars {
+  font-size: 13px;
+}
+
+.proof-card {
+  position: relative;
+  min-height: 238px;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.proof-quote-mark {
+  position: absolute;
+  top: -18px;
+  right: 16px;
+  font-family: Georgia, serif;
+  font-size: 92px;
+  line-height: 1;
+  color: var(--bg-tint-primary);
+  pointer-events: none;
+}
+
+.proof-stars {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.proof-card blockquote {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 22px;
+  min-height: 94px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.proof-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.proof-person div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.proof-person strong {
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+
+.proof-person div span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.proof-avatar {
+  display: inline-flex;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.proof-avatar-indigo {
+  background: linear-gradient(135deg, #4f46e5, #818cf8);
+}
+
+.proof-avatar-cyan {
+  background: linear-gradient(135deg, #0284c7, #22d3ee);
+}
+
+.proof-avatar-emerald {
+  background: linear-gradient(135deg, #059669, #34d399);
+}
+
+.proof-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.proof-note-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--brand-emerald);
+  box-shadow: 0 0 0 4px var(--bg-tint-emerald);
 }
 
 /* ==========================================================================
@@ -2114,6 +2297,12 @@ a {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     padding: 14px;
+  }
+  .social-proof-header {
+    align-items: flex-start;
+  }
+  .proof-card blockquote {
+    min-height: 0;
   }
   .cta-banner {
     padding: 28px 22px;

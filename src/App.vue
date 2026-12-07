@@ -1,5 +1,6 @@
 <template>
   <div class="workshop-app">
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
     <NavbarTop
       v-model:search-query="searchQuery"
       :current-page="currentPage"
@@ -11,7 +12,7 @@
       @jump-section="jumpToHomeSection"
     />
 
-    <main>
+    <main id="main-content">
       <HomePage
         v-if="currentPage === 'home'"
         :saved-ids="savedIds"

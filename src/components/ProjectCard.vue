@@ -45,6 +45,7 @@
       <div class="card-specs">
         <span class="card-spec-tag">{{ project.techStack }}</span>
         <span class="card-spec-tag">{{ project.level }}</span>
+        <span class="card-spec-tag">{{ project.breakpoints }}</span>
       </div>
 
       <div class="card-footer">

@@ -1,4 +1,5 @@
 <template>
+<<<<<<< HEAD
   <RouterView v-if="$route.name === 'admin'" :theme="theme" @toggle-theme="toggleTheme" />
   <RouterView v-else-if="$route.name === 'login' || $route.name === 'signup'" :key="$route.name" />
   <div v-else-if="$route.matched.length" class="workshop-app">
@@ -7,6 +8,27 @@
     <main>
       <RouterView
         :saved-ids="$route.name === 'workshop' ? undefined : savedIds"
+=======
+  <div class="workshop-app">
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <NavbarTop
+      v-model:search-query="searchQuery"
+      :current-page="currentPage"
+      :theme="theme"
+      @change-page="goPage"
+      @open-project="openProject"
+      @open-booking="openBookingModal"
+      @toggle-theme="toggleTheme"
+      @jump-section="jumpToHomeSection"
+    />
+
+    <main id="main-content">
+      <HomePage
+        v-if="currentPage === 'home'"
+        :saved-ids="savedIds"
+        @change-page="goPage"
+        @open-project="openProject"
+>>>>>>> e1736d1bd818d968d5839362fdf73c6afaffe5bf
         @open-booking="openBookingModal"
         @toggle-save="toggleSave"
         @notify="showToast"

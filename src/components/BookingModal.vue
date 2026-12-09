@@ -1,6 +1,6 @@
 <template>
   <div v-if="open" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" @click.self="$emit('close')">
-    <div class="modal-panel">
+    <div ref="modalPanelRef" class="modal-panel">
       <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px">
         <div>
           <span class="badge badge-primary" style="margin-bottom: 8px">WebCraft Studio · Đăng ký thực hành</span>
@@ -45,6 +45,9 @@
                 type="text"
                 class="form-input"
                 placeholder="Nguyễn Minh Anh"
+                autocomplete="name"
+                minlength="2"
+                maxlength="80"
                 required
               />
             </div>
@@ -57,8 +60,16 @@
                 type="text"
                 class="form-input"
                 placeholder="minhanh@email.com"
+                autocomplete="email"
+                minlength="6"
+                maxlength="120"
+                :aria-invalid="Boolean(contactError)"
+                :aria-describedby="contactError ? 'booking-contact-error' : undefined"
                 required
               />
+              <p v-if="contactError" id="booking-contact-error" style="margin: 6px 0 0; font-size: 12px; color: #dc2626">
+                {{ contactError }}
+              </p>
             </div>
           </div>
 
@@ -101,7 +112,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { PROJECTS } from '@/data/projects'
 
 const props = defineProps({
@@ -113,6 +124,9 @@ const emit = defineEmits(['close', 'submitted'])
 
 const projects = PROJECTS
 const submittedSuccess = ref(false)
+const modalPanelRef = ref(null)
+const contactError = ref('')
+let previousBodyOverflow = ''
 
 const form = reactive({
   projectId: props.initialProjectId || 'workshop-intro',
@@ -126,8 +140,17 @@ watch(
   () => props.open,
   (isOpen) => {
     if (isOpen) {
+      previousBodyOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
       submittedSuccess.value = false
+      contactError.value = ''
       form.projectId = props.initialProjectId || 'workshop-intro'
+      nextTick(() => {
+        const firstField = modalPanelRef.value?.querySelector('select, input, button')
+        firstField?.focus()
+      })
+    } else {
+      document.body.style.overflow = previousBodyOverflow
     }
   }
 )
@@ -141,7 +164,17 @@ const selectedTopicLabel = computed(() => {
 })
 
 function handleSubmit() {
-  if (!form.name || !form.contact) return
+  contactError.value = ''
+  if (form.name.length < 2) return
+
+  const contact = form.contact.trim()
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)
+  const isPhone = /^(0|\+84)\d{9,10}$/.test(contact.replace(/[\s.-]/g, ''))
+  if (!isEmail && !isPhone) {
+    contactError.value = 'Nhập email hợp lệ hoặc số Zalo 10–11 chữ số.'
+    nextTick(() => modalPanelRef.value?.querySelector('#booking-contact')?.focus())
+    return
+  }
   submittedSuccess.value = true
   emit('submitted', selectedTopicLabel.value)
 }
@@ -153,5 +186,8 @@ function handleEscape(e) {
 }
 
 onMounted(() => window.addEventListener('keydown', handleEscape))
-onBeforeUnmount(() => window.removeEventListener('keydown', handleEscape))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleEscape)
+  document.body.style.overflow = previousBodyOverflow
+})
 </script>

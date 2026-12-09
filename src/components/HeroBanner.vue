@@ -22,6 +22,7 @@
           </p>
 
           <div class="hero-cta-row">
+<<<<<<< HEAD
             <RouterLink class="btn btn-primary btn-lg" to="/projects">
               Khám phá kho dự án
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -31,16 +32,36 @@
             <RouterLink class="btn btn-outline btn-lg" to="/workshop">
               Tìm hiểu về xưởng
             </RouterLink>
+=======
+            <button type="button" class="btn btn-primary btn-lg" @click="$emit('open-booking')">
+              Đăng ký buổi thực hành miễn phí
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" @click="$emit('change-page', 'category')">
+              Khám phá kho dự án
+            </button>
+>>>>>>> e1736d1bd818d968d5839362fdf73c6afaffe5bf
+          </div>
+
+          <div class="hero-conversion-note">
+            <span class="hero-conversion-check" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            Không cần laptop cao cấp · Hướng dẫn từng bước · Nhận Mentor Review
           </div>
 
           <div class="hero-metrics">
             <div>
-              <span class="hero-metric-val">08+</span>
-              <span class="hero-metric-label">Dự án thực chiến</span>
+              <span class="hero-metric-val">120+</span>
+              <span class="hero-metric-label">Học viên thực hành</span>
             </div>
             <div>
-              <span class="hero-metric-val">12 Cột</span>
-              <span class="hero-metric-label">Chuẩn Responsive</span>
+              <span class="hero-metric-val">08+</span>
+              <span class="hero-metric-label">Dự án thực chiến</span>
             </div>
             <div>
               <span class="hero-metric-val">1 : 1</span>
@@ -217,6 +238,11 @@
 <script setup>
 import { ref } from 'vue'
 
+<<<<<<< HEAD
+=======
+defineEmits(['change-page', 'open-project', 'open-booking'])
+
+>>>>>>> e1736d1bd818d968d5839362fdf73c6afaffe5bf
 const activeMode = ref('preview')
 const viewport = ref('desktop')
 </script>

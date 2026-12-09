@@ -4,7 +4,7 @@
     <div class="page-header-band">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <button type="button" @click="$emit('change-page', 'home')">Trang chủ</button>
+          <RouterLink to="/">Trang chủ</RouterLink>
           <span>/</span>
           <strong style="color: var(--text-main)">Không gian xưởng & Lộ trình</strong>
         </nav>
@@ -50,9 +50,9 @@
               Lựa chọn lộ trình phù hợp với xuất phát điểm của bạn để thực hành có hệ thống.
             </p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" @click="$emit('open-booking')">
+          <PracticeAction class="btn btn-primary btn-sm" @book="$emit('open-booking')">
             Đăng ký tư vấn lộ trình
-          </button>
+          </PracticeAction>
         </div>
 
         <div class="grid-12">
@@ -136,9 +136,9 @@
                 <strong style="font-family: var(--font-display); font-size: 16px">{{ session.title }}</strong>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
                   <span style="font-size: 13px; color: var(--text-secondary)">{{ session.date }} · Mentor {{ session.mentor }}</span>
-                  <button type="button" class="btn btn-primary btn-sm" @click="$emit('open-booking', session.projectId)">
+                  <PracticeAction class="btn btn-primary btn-sm" @book="$emit('open-booking', session.projectId)">
                     Giữ chỗ
-                  </button>
+                  </PracticeAction>
                 </div>
               </div>
             </div>
@@ -181,10 +181,11 @@
 </template>
 
 <script setup>
+import PracticeAction from '@/components/PracticeAction.vue'
 import { ref } from 'vue'
 import { WORKSHOP_FAQS, WORKSHOP_MENTORS, WORKSHOP_SESSIONS, WORKSHOP_TRACKS } from '@/data/projects'
 
-defineEmits(['change-page', 'open-booking'])
+defineEmits(['open-booking'])
 
 const openFaqIndex = ref(0)
 

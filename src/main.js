@@ -1,5 +1,23 @@
 import { createApp } from 'vue'
+import { createWebHistory } from 'vue-router'
 import App from './App.vue'
+import { authRequest } from './auth'
+import { createWorkshopRouter } from './router'
 import './assets/styles/main.css'
 
-createApp(App).mount('#app')
+const router = createWorkshopRouter(createWebHistory(import.meta.env.BASE_URL))
+const siteTitle = document.title
+router.afterEach((to) => {
+  const title = { admin: 'Quản trị xưởng', login: 'Đăng nhập', signup: 'Tạo tài khoản' }[to.name]
+  document.title = title ? title + ' | WebCraft Studio' : siteTitle
+})
+
+window.addEventListener('storage', async (event) => {
+  if (event.key !== 'webcraft-session-change') return
+  const user = await authRequest('session').catch(() => null)
+  if (router.currentRoute.value.name === 'admin' && user?.role !== 'admin') {
+    await router.replace(user ? '/' : '/login')
+  }
+})
+
+createApp(App).use(router).mount('#app')

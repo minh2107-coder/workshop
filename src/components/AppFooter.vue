@@ -4,7 +4,7 @@
       <div class="grid-12">
         <!-- Cột 1: Giới thiệu WebCraft Studio -->
         <div class="col-4 col-md-12">
-          <div class="brand-logo" @click="$emit('change-page', 'home')">
+          <RouterLink to="/" class="brand-logo">
             <span class="brand-mark" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="16" rx="3" />
@@ -17,7 +17,7 @@
               <span class="brand-name" style="color: #ffffff">WebCraft Studio</span>
               <span class="brand-sub" style="color: #94a3b8">Xưởng Thực Hành Website</span>
             </div>
-          </div>
+          </RouterLink>
 
           <p class="footer-desc">
             Không gian thực hành thiết kế giao diện & lập trình website theo chuẩn Product Studio.
@@ -40,10 +40,10 @@
         <div class="col-2 col-md-4 col-sm-6">
           <h4 class="footer-title">Khám phá</h4>
           <ul class="footer-links">
-            <li><button type="button" @click="$emit('change-page', 'home')">Trang chủ</button></li>
-            <li><button type="button" @click="$emit('change-page', 'category')">Thư viện dự án</button></li>
-            <li><button type="button" @click="$emit('change-page', 'workshop')">Không gian xưởng</button></li>
-            <li><button type="button" @click="$emit('open-booking')">Đặt lịch trải nghiệm</button></li>
+            <li><RouterLink to="/">Trang chủ</RouterLink></li>
+            <li><RouterLink to="/projects">Thư viện dự án</RouterLink></li>
+            <li><RouterLink to="/workshop">Không gian xưởng</RouterLink></li>
+            <li v-if="currentUser"><PracticeAction @book="$emit('open-booking')">Đặt lịch trải nghiệm</PracticeAction></li>
           </ul>
         </div>
 
@@ -51,10 +51,10 @@
         <div class="col-3 col-md-4 col-sm-6">
           <h4 class="footer-title">Nhóm đề tài Website</h4>
           <ul class="footer-links">
-            <li><button type="button" @click="$emit('filter-category', 'Thương mại điện tử')">Thương mại điện tử</button></li>
-            <li><button type="button" @click="$emit('filter-category', 'Dashboard & Quản trị')">Dashboard & SaaS UI</button></li>
-            <li><button type="button" @click="$emit('filter-category', 'Landing Page')">Landing Page Bento</button></li>
-            <li><button type="button" @click="$emit('filter-category', 'Portfolio & Blog')">Portfolio, Blog & LMS</button></li>
+            <li><RouterLink :to="{ name: 'category', query: { category: 'Thương mại điện tử' } }">Thương mại điện tử</RouterLink></li>
+            <li><RouterLink :to="{ name: 'category', query: { category: 'Dashboard & Quản trị' } }">Dashboard & SaaS UI</RouterLink></li>
+            <li><RouterLink :to="{ name: 'category', query: { category: 'Landing Page' } }">Landing Page Bento</RouterLink></li>
+            <li><RouterLink :to="{ name: 'category', query: { category: 'Portfolio & Blog' } }">Portfolio, Blog & LMS</RouterLink></li>
           </ul>
         </div>
 
@@ -100,9 +100,11 @@
 </template>
 
 <script setup>
+import PracticeAction from '@/components/PracticeAction.vue'
+import { currentUser } from '@/auth'
 import { ref } from 'vue'
 
-const emit = defineEmits(['change-page', 'open-booking', 'filter-category', 'notify'])
+const emit = defineEmits(['open-booking', 'notify'])
 
 const newsletterEmail = ref('')
 

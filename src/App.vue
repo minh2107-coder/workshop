@@ -1,61 +1,23 @@
 <template>
-  <div class="workshop-app">
-    <NavbarTop
-      v-model:search-query="searchQuery"
-      :current-page="currentPage"
-      :theme="theme"
-      @change-page="goPage"
-      @open-project="openProject"
-      @open-booking="openBookingModal"
-      @toggle-theme="toggleTheme"
-      @jump-section="jumpToHomeSection"
-    />
+  <RouterView v-if="$route.name === 'admin'" :theme="theme" @toggle-theme="toggleTheme" />
+  <RouterView v-else-if="$route.name === 'login' || $route.name === 'signup'" :key="$route.name" />
+  <div v-else-if="$route.matched.length" class="workshop-app">
+    <NavbarTop :theme="theme" @open-booking="openBookingModal" @toggle-theme="toggleTheme" />
 
     <main>
-      <HomePage
-        v-if="currentPage === 'home'"
-        :saved-ids="savedIds"
-        @change-page="goPage"
-        @open-project="openProject"
+      <RouterView
+        :saved-ids="$route.name === 'workshop' ? undefined : savedIds"
         @open-booking="openBookingModal"
         @toggle-save="toggleSave"
-      />
-      <CategoryPage
-        v-else-if="currentPage === 'category'"
-        v-model:search-query="searchQuery"
-        :initial-category="selectedCategoryFilter"
-        :saved-ids="savedIds"
-        @change-page="goPage"
-        @open-project="openProject"
-        @open-booking="openBookingModal"
-        @toggle-save="toggleSave"
-      />
-      <WorkshopSpacePage
-        v-else-if="currentPage === 'workshop'"
-        @change-page="goPage"
-        @open-booking="openBookingModal"
-      />
-      <ProjectDetailPage
-        v-else-if="currentPage === 'detail'"
-        :project-id="selectedProjectId"
-        :saved-ids="savedIds"
-        @change-page="goPage"
-        @open-project="openProject"
-        @open-booking="openBookingModal"
-        @toggle-save="toggleSave"
-        @filter-category="filterByCategory"
         @notify="showToast"
       />
     </main>
 
-    <AppFooter
-      @change-page="goPage"
-      @open-booking="openBookingModal"
-      @filter-category="filterByCategory"
-      @notify="showToast"
-    />
+    <AppFooter @open-booking="openBookingModal" @notify="showToast" />
 
     <BookingModal
+      v-if="currentUser?.role === 'client'"
+      :key="currentUser.email"
       :open="bookingOpen"
       :initial-project-id="bookingProjectId"
       @close="bookingOpen = false"
@@ -72,19 +34,12 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { currentUser } from '@/auth'
 import NavbarTop from '@/components/NavbarTop.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import BookingModal from '@/components/BookingModal.vue'
-import HomePage from '@/pages/HomePage.vue'
-import CategoryPage from '@/pages/CategoryPage.vue'
-import WorkshopSpacePage from '@/pages/WorkshopSpacePage.vue'
-import ProjectDetailPage from '@/pages/ProjectDetailPage.vue'
-
-const currentPage = ref('home')
-const selectedProjectId = ref('ecommerce-minimal')
-const selectedCategoryFilter = ref('Tất cả dự án')
-const searchQuery = ref('')
 
 const theme = ref('light')
 const savedIds = ref(['ecommerce-minimal', 'saas-analytics'])
@@ -92,6 +47,9 @@ const bookingOpen = ref(false)
 const bookingProjectId = ref('ecommerce-minimal')
 const toastMessage = ref('')
 let toastTimer = null
+
+const route = useRoute()
+watch([() => route.path, currentUser], () => { bookingOpen.value = false })
 
 function applyTheme(nextTheme) {
   theme.value = nextTheme
@@ -105,35 +63,6 @@ function applyTheme(nextTheme) {
 
 function toggleTheme() {
   applyTheme(theme.value === 'dark' ? 'light' : 'dark')
-}
-
-function goPage(page) {
-  if (page === 'category') {
-    selectedCategoryFilter.value = 'Tất cả dự án'
-  }
-  currentPage.value = page
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-function filterByCategory(category) {
-  selectedCategoryFilter.value = category
-  currentPage.value = 'category'
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-function openProject(projectId) {
-  selectedProjectId.value = projectId || 'ecommerce-minimal'
-  currentPage.value = 'detail'
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-async function jumpToHomeSection(sectionId) {
-  currentPage.value = 'home'
-  await nextTick()
-  const el = document.getElementById(sectionId)
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
 }
 
 function openBookingModal(projectId) {

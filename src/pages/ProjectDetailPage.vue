@@ -1,12 +1,12 @@
 <template>
-  <div>
+  <div v-if="project">
     <!-- Breadcrumb -->
     <div class="page-header-band" style="padding: 20px 0">
       <div class="container">
         <nav class="breadcrumb" style="margin-bottom: 0" aria-label="Breadcrumb">
-          <button type="button" @click="$emit('change-page', 'home')">Trang chủ</button>
+          <RouterLink to="/">Trang chủ</RouterLink>
           <span>/</span>
-          <button type="button" @click="$emit('filter-category', project.category)">{{ project.category }}</button>
+          <RouterLink :to="{ name: 'category', query: { category: project.category } }">{{ project.category }}</RouterLink>
           <span>/</span>
           <strong style="color: var(--text-main)">{{ project.title }}</strong>
         </nav>
@@ -246,9 +246,9 @@
               </div>
 
               <div style="display: flex; flex-direction: column; gap: 10px">
-                <button type="button" class="btn btn-primary btn-lg" @click="$emit('open-booking', project.id)">
+                <PracticeAction class="btn btn-primary btn-lg" @book="$emit('open-booking', project.id)">
                   Đăng ký thực hành đề tài này
-                </button>
+                </PracticeAction>
                 <button type="button" class="btn btn-outline btn-lg" @click="$emit('toggle-save', project.id)">
                   {{ isSaved ? 'Đã lưu vào danh sách thực hành ✓' : 'Lưu vào danh sách thực hành' }}
                 </button>
@@ -279,9 +279,9 @@
             <span class="section-kicker">Tiếp tục rèn luyện</span>
             <h2 class="section-title">Các đề tài thực hành liên quan</h2>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" @click="$emit('change-page', 'category')">
+          <RouterLink class="btn btn-secondary btn-sm" to="/projects">
             Xem toàn bộ thư viện →
-          </button>
+          </RouterLink>
         </div>
 
         <div class="grid-12">
@@ -289,7 +289,6 @@
             <ProjectCard
               :project="rel"
               :is-saved="savedIds.includes(rel.id)"
-              @view-detail="$emit('open-project', $event)"
               @open-booking="$emit('open-booking', $event)"
               @toggle-save="$emit('toggle-save', $event)"
             />
@@ -298,19 +297,24 @@
       </div>
     </section>
   </div>
+  <section v-else class="container page-section">
+    <h1 class="section-title">Không tìm thấy dự án</h1>
+    <RouterLink class="btn btn-outline" to="/projects">Về thư viện dự án</RouterLink>
+  </section>
 </template>
 
 <script setup>
+import PracticeAction from '@/components/PracticeAction.vue'
 import { computed, ref, watch } from 'vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import { PROJECTS } from '@/data/projects'
 
 const props = defineProps({
-  projectId: { type: String, default: 'ecommerce-minimal' },
+  projectId: { type: String, required: true },
   savedIds: { type: Array, default: () => [] },
 })
 
-const emit = defineEmits(['change-page', 'open-project', 'open-booking', 'toggle-save', 'filter-category', 'notify'])
+const emit = defineEmits(['open-booking', 'toggle-save', 'notify'])
 
 const activeThumbIdx = ref(0)
 const frameMode = ref('desktop')
@@ -326,9 +330,7 @@ const practiceModes = [
   'Tự học qua Blueprint',
 ]
 
-const project = computed(
-  () => PROJECTS.find((p) => p.id === props.projectId) || PROJECTS[0],
-)
+const project = computed(() => PROJECTS.find((p) => p.id === props.projectId))
 
 const isSaved = computed(() => props.savedIds.includes(project.value.id))
 

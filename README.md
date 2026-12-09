@@ -37,3 +37,17 @@ npm run dev
 npm run build
 ```
 # workshop
+
+## Tài khoản và phân quyền
+
+Chạy `npm run dev`, mở `/signup` để tạo tài khoản client hoặc `/login` để đăng nhập. Nút chính ở đầu trang hiển thị **Đăng nhập** khi chưa có phiên. Sau khi đăng nhập, người dùng trở về trang chủ. Tại cùng vị trí, client thấy **Đăng ký thực hành** và admin thấy **Quản trị**.
+
+Để cấp quyền admin, đăng ký tài khoản mình kiểm soát, sau đó chạy trên máy chủ:
+
+```sh
+npm run grant-admin -- ban@example.com
+```
+
+Lệnh thu hồi phiên cũ. Đăng nhập lại để dùng quyền mới. Tài khoản và phiên được lưu trong `~/.webcraft-workshop/accounts.sqlite`. Có thể đặt `WEBCRAFT_DB` thành đường dẫn tuyệt đối bên ngoài thư mục web. Dùng cùng đường dẫn cho máy chủ và lệnh cấp quyền.
+
+Bản triển khai dùng Node.js: chạy `npm run build` rồi `npm start`. Máy chủ phục vụ giao diện và API trên cổng `PORT` (mặc định 3000) tại 127.0.0.1. Đặt HTTPS reverse proxy phía trước để trình duyệt gửi cookie phiên an toàn.

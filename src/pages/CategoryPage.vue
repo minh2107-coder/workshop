@@ -4,7 +4,7 @@
     <div class="page-header-band">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <button type="button" @click="$emit('change-page', 'home')">Trang chủ</button>
+          <RouterLink to="/">Trang chủ</RouterLink>
           <span>/</span>
           <strong style="color: var(--text-main)">Thư viện dự án thực hành</strong>
         </nav>
@@ -43,17 +43,16 @@
                   </button>
                 </div>
                 <div class="filter-list">
-                  <button
+                  <RouterLink
                     v-for="cat in PROJECT_CATEGORIES"
                     :key="cat"
-                    type="button"
+                    :to="{ name: 'category', query: { ...$route.query, category: cat === 'Tất cả dự án' ? undefined : cat } }"
                     class="filter-option"
                     :class="{ active: selectedCategory === cat }"
-                    @click="selectedCategory = cat"
                   >
                     <span>{{ cat }}</span>
                     <span class="badge badge-neutral">{{ countByCategory(cat) }}</span>
-                  </button>
+                  </RouterLink>
                 </div>
               </div>
 
@@ -114,11 +113,10 @@
                     <path d="m21 21-4.3-4.3" />
                   </svg>
                   <input
-                    :value="searchQuery"
+                    v-model="searchQuery"
                     type="text"
                     placeholder="Lọc theo tên hoặc kỹ năng..."
                     aria-label="Tìm kiếm trong thư viện dự án"
-                    @input="$emit('update:searchQuery', $event.target.value)"
                   />
                 </div>
                 <span style="font-size: 13.5px; color: var(--text-secondary)">
@@ -142,7 +140,6 @@
                 <ProjectCard
                   :project="project"
                   :is-saved="savedIds.includes(project.id)"
-                  @view-detail="$emit('open-project', $event)"
                   @open-booking="$emit('open-booking', $event)"
                   @toggle-save="$emit('toggle-save', $event)"
                 />
@@ -168,25 +165,24 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useCatalogSearch } from '@/useCatalogSearch'
 import ProjectCard from '@/components/ProjectCard.vue'
 import { PROJECT_CATEGORIES, PROJECTS } from '@/data/projects'
 
 const props = defineProps({
-  searchQuery: { type: String, default: '' },
-  initialCategory: { type: String, default: 'Tất cả dự án' },
   savedIds: { type: Array, default: () => [] },
 })
 
-const emit = defineEmits([
-  'change-page',
-  'open-project',
-  'open-booking',
-  'toggle-save',
-  'update:searchQuery',
-])
+defineEmits(['open-booking', 'toggle-save'])
 
-const selectedCategory = ref(props.initialCategory || 'Tất cả dự án')
+const route = useRoute()
+const router = useRouter()
+const searchQuery = useCatalogSearch()
+const selectedCategory = computed(() =>
+  PROJECT_CATEGORIES.includes(route.query.category) ? route.query.category : 'Tất cả dự án',
+)
 const selectedLevel = ref('Tất cả')
 const selectedTech = ref('Tất cả')
 const onlySaved = ref(false)
@@ -195,22 +191,13 @@ const sortBy = ref('featured')
 const levels = ['Tất cả', 'Cơ bản', 'Trung cấp', 'Nâng cao']
 const techTags = ['Tất cả', 'Vue 3', 'HTML/CSS', 'Grid 12 cột', 'Responsive']
 
-watch(
-  () => props.initialCategory,
-  (nextCat) => {
-    if (nextCat) {
-      selectedCategory.value = nextCat
-    }
-  },
-)
-
 const hasActiveFilters = computed(
   () =>
     selectedCategory.value !== 'Tất cả dự án' ||
     selectedLevel.value !== 'Tất cả' ||
     selectedTech.value !== 'Tất cả' ||
     onlySaved.value ||
-    Boolean(props.searchQuery.trim()),
+    Boolean(searchQuery.value.trim()),
 )
 
 function countByCategory(category) {
@@ -219,7 +206,7 @@ function countByCategory(category) {
 }
 
 const filteredProjects = computed(() => {
-  const q = props.searchQuery.trim().toLowerCase()
+  const q = searchQuery.value.trim().toLowerCase()
   const list = PROJECTS.filter((p) => {
     if (selectedCategory.value !== 'Tất cả dự án' && p.category !== selectedCategory.value) {
       return false
@@ -258,10 +245,9 @@ const filteredProjects = computed(() => {
 })
 
 function resetFilters() {
-  selectedCategory.value = 'Tất cả dự án'
+  router.replace({ query: { ...route.query, category: undefined, q: undefined } })
   selectedLevel.value = 'Tất cả'
   selectedTech.value = 'Tất cả'
   onlySaved.value = false
-  emit('update:searchQuery', '')
 }
 </script>

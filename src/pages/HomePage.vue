@@ -1,10 +1,7 @@
 <template>
   <div>
     <!-- Hero Banner với Studio Console tương tác -->
-    <HeroBanner
-      @change-page="$emit('change-page', $event)"
-      @open-project="$emit('open-project', $event)"
-    />
+    <HeroBanner />
 
     <!-- Dải công nghệ & tiêu chuẩn thực hành tại xưởng -->
     <section class="tech-strip">
@@ -34,9 +31,9 @@
               Thay vì chỉ xem video lý thuyết, bạn trực tiếp phân tích đặc tả giao diện, thiết lập Design System và hoàn thiện website hoàn chỉnh.
             </p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" @click="$emit('change-page', 'workshop')">
+          <RouterLink class="btn btn-outline btn-sm" to="/workshop">
             Khám phá không gian xưởng →
-          </button>
+          </RouterLink>
         </div>
 
         <div class="grid-12">
@@ -164,9 +161,9 @@
               Những đề tài xây dựng giao diện website mới nhất với bố cục lưới 12 cột hiện đại, sạch sẽ và chuẩn UX.
             </p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" @click="$emit('change-page', 'category')">
+          <RouterLink class="btn btn-outline btn-sm" to="/projects">
             Xem tất cả ({{ PROJECTS.length }}) →
-          </button>
+          </RouterLink>
         </div>
 
         <div class="grid-12">
@@ -174,7 +171,6 @@
             <ProjectCard
               :project="project"
               :is-saved="savedIds.includes(project.id)"
-              @view-detail="$emit('open-project', $event)"
               @open-booking="$emit('open-booking', $event)"
               @toggle-save="$emit('toggle-save', $event)"
             />
@@ -240,9 +236,9 @@
               Những đề tài được học viên lựa chọn luyện tập và tham khảo kiến trúc giao diện nhiều nhất tại WebCraft.
             </p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" @click="$emit('change-page', 'category')">
+          <RouterLink class="btn btn-secondary btn-sm" to="/projects">
             Mở thư viện dự án →
-          </button>
+          </RouterLink>
         </div>
 
         <div class="grid-12">
@@ -250,7 +246,6 @@
             <ProjectCard
               :project="project"
               :is-saved="savedIds.includes(project.id)"
-              @view-detail="$emit('open-project', $event)"
               @open-booking="$emit('open-booking', $event)"
               @toggle-save="$emit('toggle-save', $event)"
             />
@@ -270,9 +265,9 @@
               Đăng ký tham gia trực tiếp tại xưởng Quận 1 hoặc phòng Live Coding Online cùng các Mentor Frontend.
             </p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" @click="$emit('change-page', 'workshop')">
+          <RouterLink class="btn btn-outline btn-sm" to="/workshop">
             Xem lộ trình & Mentor →
-          </button>
+          </RouterLink>
         </div>
 
         <div class="grid-12">
@@ -302,14 +297,13 @@
                 </div>
               </div>
 
-              <button
-                type="button"
+              <PracticeAction
                 class="btn btn-primary btn-sm"
                 style="width: 100%"
-                @click="$emit('open-booking', session.projectId)"
+                @book="$emit('open-booking', session.projectId)"
               >
                 Giữ chỗ tham gia
-              </button>
+              </PracticeAction>
             </article>
           </div>
         </div>
@@ -331,17 +325,16 @@
               </p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 12px">
-              <button type="button" class="btn btn-primary btn-lg" @click="$emit('open-booking')">
+              <PracticeAction class="btn btn-primary btn-lg" @book="$emit('open-booking')">
                 Đăng ký giữ chỗ ngay
-              </button>
-              <button
-                type="button"
+              </PracticeAction>
+              <RouterLink
                 class="btn btn-outline btn-lg"
                 style="background: rgba(255, 255, 255, 0.08); color: #ffffff; border-color: rgba(255, 255, 255, 0.24)"
-                @click="$emit('change-page', 'category')"
+                to="/projects"
               >
                 Duyệt kho dự án
-              </button>
+              </RouterLink>
             </div>
           </div>
         </div>
@@ -351,6 +344,7 @@
 </template>
 
 <script setup>
+import PracticeAction from '@/components/PracticeAction.vue'
 import { computed } from 'vue'
 import HeroBanner from '@/components/HeroBanner.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
@@ -360,7 +354,7 @@ defineProps({
   savedIds: { type: Array, default: () => [] },
 })
 
-defineEmits(['change-page', 'open-project', 'open-booking', 'toggle-save'])
+defineEmits(['open-booking', 'toggle-save'])
 
 const newestProjects = computed(() => PROJECTS.filter((p) => p.isNew).slice(0, 3))
 const popularProjects = computed(() => PROJECTS.filter((p) => p.isPopular).slice(0, 3))

@@ -22,15 +22,15 @@
           </p>
 
           <div class="hero-cta-row">
-            <button type="button" class="btn btn-primary btn-lg" @click="$emit('change-page', 'category')">
+            <RouterLink class="btn btn-primary btn-lg" to="/projects">
               Khám phá kho dự án
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
-            </button>
-            <button type="button" class="btn btn-outline btn-lg" @click="$emit('change-page', 'workshop')">
+            </RouterLink>
+            <RouterLink class="btn btn-outline btn-lg" to="/workshop">
               Tìm hiểu về xưởng
-            </button>
+            </RouterLink>
           </div>
 
           <div class="hero-metrics">
@@ -199,14 +199,13 @@
                 {{ viewport === 'desktop' ? '1280px · Desktop Grid' : '375px · Mobile Stack' }}
                 {{ activeMode === 'grid' ? ' · Hiển thị 12 cột' : '' }}
               </span>
-              <button
-                type="button"
+              <RouterLink
                 class="btn btn-ghost btn-sm"
                 style="padding: 4px 10px; font-size: 12px; color: var(--brand-primary)"
-                @click="$emit('open-project', 'saas-analytics')"
+                :to="{ name: 'detail', params: { projectId: 'saas-analytics' } }"
               >
                 Mở Blueprint mẫu →
-              </button>
+              </RouterLink>
             </div>
           </div>
         </div>
@@ -217,8 +216,6 @@
 
 <script setup>
 import { ref } from 'vue'
-
-defineEmits(['change-page', 'open-project'])
 
 const activeMode = ref('preview')
 const viewport = ref('desktop')

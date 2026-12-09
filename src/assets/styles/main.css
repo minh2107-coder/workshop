@@ -370,6 +370,7 @@ a {
   justify-content: space-between;
   gap: 16px;
   height: 72px;
+  max-width: 1440px;
 }
 
 .brand-logo {
@@ -573,18 +574,27 @@ a {
   display: none;
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1400px) {
   .nav-search-wrap {
     display: none;
   }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 1150px) {
   .nav-links {
     display: none;
   }
   .mobile-menu-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .navbar-inner .brand-logo .brand-text {
+    display: none;
+  }
+  .navbar-inner .nav-actions {
+    gap: 6px;
   }
 }
 
@@ -996,6 +1006,11 @@ a {
    Section Headers & Spacing
    ========================================================================== */
 
+#du-an-moi,
+#lich-workshop {
+  scroll-margin-top: 72px;
+}
+
 .page-section {
   padding: 44px 0;
 }
@@ -1159,6 +1174,11 @@ a {
   background-color: var(--bg-soft);
   border-bottom: 1px solid var(--border-subtle);
   cursor: pointer;
+}
+
+.card-media > a {
+  display: block;
+  height: 100%;
 }
 
 .card-media img {
@@ -1465,7 +1485,7 @@ a {
   margin-bottom: 14px;
 }
 
-.breadcrumb button {
+.breadcrumb a {
   border: none;
   background: transparent;
   padding: 0;
@@ -1475,7 +1495,7 @@ a {
   font-weight: 500;
 }
 
-.breadcrumb button:hover {
+.breadcrumb a:hover {
   color: var(--brand-primary);
 }
 

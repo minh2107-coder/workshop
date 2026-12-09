@@ -2,7 +2,7 @@
   <header class="navbar-wrap">
     <div class="container navbar-inner">
       <!-- Brand Logo -->
-      <div class="brand-logo" role="button" tabindex="0" @click="selectPage('home')" @keydown.enter="selectPage('home')">
+      <RouterLink to="/" class="brand-logo" aria-label="WebCraft – Trang chủ" @click="closeMenus">
         <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="3" />
@@ -18,40 +18,22 @@
           </div>
           <span class="brand-sub">Xưởng Thực Hành Website</span>
         </div>
-      </div>
+      </RouterLink>
 
       <!-- Menu Top -->
       <nav class="nav-links" aria-label="Điều hướng chính">
-        <button
-          type="button"
+        <RouterLink
+          v-for="link in navLinks"
+          :key="link.to"
+          :to="link.to"
           class="nav-link"
-          :class="{ active: currentPage === 'home' }"
-          @click="selectPage('home')"
+          :class="{ active: activeLink === link.to }"
+          :aria-current-value="activeLink === link.to ? 'page' : 'false'"
+          @click="closeMenus"
         >
-          Trang chủ
-        </button>
-        <button
-          type="button"
-          class="nav-link"
-          :class="{ active: currentPage === 'category' }"
-          @click="selectPage('category')"
-        >
-          Thư viện dự án
-        </button>
-        <button
-          type="button"
-          class="nav-link"
-          :class="{ active: currentPage === 'workshop' }"
-          @click="selectPage('workshop')"
-        >
-          Không gian xưởng
-        </button>
-        <button type="button" class="nav-link" @click="jumpToSection('du-an-moi')">
-          Dự án mới
-        </button>
-        <button type="button" class="nav-link" @click="jumpToSection('lich-workshop')">
-          Lịch Workshop
-        </button>
+          {{ link.label }}
+        </RouterLink>
+        <AccountAction class="nav-link" />
       </nav>
 
       <!-- Search, Theme Switcher & Primary CTA -->
@@ -64,11 +46,11 @@
             </svg>
             <input
               ref="searchInputRef"
-              :value="searchQuery"
+              v-model="searchQuery"
               type="text"
               placeholder="Tìm đề tài web..."
               aria-label="Tìm dự án thực hành website"
-              @input="onSearchInput"
+              @input="dropdownOpen = true"
               @focus="dropdownOpen = true"
               @keydown.enter="submitSearch"
               @keydown.escape="dropdownOpen = false"
@@ -76,21 +58,21 @@
             <span class="search-kbd">⌘K</span>
           </div>
 
-          <div v-if="dropdownOpen && searchQuery.trim()" class="search-dropdown" role="listbox">
+          <div v-if="dropdownOpen && searchQuery.trim()" class="search-dropdown" aria-label="Dự án phù hợp" role="navigation">
             <template v-if="quickResults.length">
-              <button
+              <RouterLink
                 v-for="item in quickResults"
                 :key="item.id"
-                type="button"
+                :to="{ name: 'detail', params: { projectId: item.id } }"
                 class="search-dropdown-item"
-                @click="pickSearchResult(item.id)"
+                @click="closeMenus"
               >
                 <img :src="item.image" :alt="item.title" class="search-dropdown-thumb" />
                 <div>
                   <span class="search-dropdown-title">{{ item.title }}</span>
                   <span class="search-dropdown-meta">{{ item.category }} · {{ item.level }}</span>
                 </div>
-              </button>
+              </RouterLink>
             </template>
             <div v-else style="padding: 14px 12px; text-align: center; font-size: 13px; color: var(--text-muted)">
               Không tìm thấy đề tài phù hợp với "{{ searchQuery }}"
@@ -114,9 +96,8 @@
           </svg>
         </button>
 
-        <button type="button" class="btn btn-primary btn-sm" @click="$emit('open-booking')">
-          Đăng ký thực hành
-        </button>
+        <RouterLink v-if="!currentUser" to="/login" class="btn btn-primary btn-sm">Đăng nhập</RouterLink>
+        <PracticeAction v-else class="btn btn-primary btn-sm" @book="closeMenus(); $emit('open-booking')" />
 
         <button
           type="button"
@@ -140,65 +121,55 @@
           <path d="m21 21-4.3-4.3" />
         </svg>
         <input
-          :value="searchQuery"
+          v-model="searchQuery"
           type="text"
           placeholder="Tìm dự án website..."
-          @input="onSearchInput"
+          @input="dropdownOpen = true"
           @keydown.enter="submitSearch"
         />
       </div>
-      <button
-        type="button"
+      <RouterLink
+        v-for="link in navLinks"
+        :key="link.to"
+        :to="link.to"
         class="nav-link"
-        :class="{ active: currentPage === 'home' }"
-        @click="selectPage('home')"
+        :class="{ active: activeLink === link.to }"
+        :aria-current-value="activeLink === link.to ? 'page' : 'false'"
+        @click="closeMenus"
       >
-        Trang chủ
-      </button>
-      <button
-        type="button"
-        class="nav-link"
-        :class="{ active: currentPage === 'category' }"
-        @click="selectPage('category')"
-      >
-        Thư viện dự án
-      </button>
-      <button
-        type="button"
-        class="nav-link"
-        :class="{ active: currentPage === 'workshop' }"
-        @click="selectPage('workshop')"
-      >
-        Không gian xưởng
-      </button>
-      <button type="button" class="nav-link" @click="jumpToSection('du-an-moi')">
-        Dự án mới
-      </button>
-      <button type="button" class="nav-link" @click="jumpToSection('lich-workshop')">
-        Lịch Workshop
-      </button>
+        {{ link.label }}
+      </RouterLink>
+      <AccountAction class="nav-link" />
     </div>
   </header>
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import PracticeAction from '@/components/PracticeAction.vue'
+import AccountAction from '@/components/AccountAction.vue'
+import { currentUser } from '@/auth'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useCatalogSearch } from '@/useCatalogSearch'
 import { PROJECTS } from '@/data/projects'
 
-const props = defineProps({
-  currentPage: { type: String, default: 'home' },
-  searchQuery: { type: String, default: '' },
+defineProps({
   theme: { type: String, default: 'light' },
 })
 
-const emit = defineEmits([
-  'change-page',
-  'update:searchQuery',
-  'open-project',
-  'open-booking',
-  'toggle-theme',
-  'jump-section',
-])
+defineEmits(['open-booking', 'toggle-theme'])
+
+const route = useRoute()
+const router = useRouter()
+const searchQuery = useCatalogSearch()
+const activeLink = computed(() => (route.path.replace(/\/$/, '') || '/') + route.hash)
+const navLinks = [
+  { to: '/', label: 'Trang chủ' },
+  { to: '/projects', label: 'Thư viện dự án' },
+  { to: '/workshop', label: 'Không gian xưởng' },
+  { to: '/#du-an-moi', label: 'Dự án mới' },
+  { to: '/#lich-workshop', label: 'Lịch Workshop' },
+]
 
 const mobileOpen = ref(false)
 const dropdownOpen = ref(false)
@@ -206,7 +177,7 @@ const searchWrapRef = ref(null)
 const searchInputRef = ref(null)
 
 const quickResults = computed(() => {
-  const q = props.searchQuery.trim().toLowerCase()
+  const q = searchQuery.value.trim().toLowerCase()
   if (!q) return []
   return PROJECTS.filter(
     (p) =>
@@ -216,32 +187,16 @@ const quickResults = computed(() => {
   ).slice(0, 5)
 })
 
-function selectPage(page) {
+function closeMenus() {
   mobileOpen.value = false
   dropdownOpen.value = false
-  emit('change-page', page)
 }
 
-function jumpToSection(sectionId) {
-  mobileOpen.value = false
-  emit('jump-section', sectionId)
-}
-
-function onSearchInput(event) {
-  emit('update:searchQuery', event.target.value)
-  dropdownOpen.value = true
-}
+watch([() => route.path, () => route.hash], closeMenus)
 
 function submitSearch() {
-  mobileOpen.value = false
-  dropdownOpen.value = false
-  emit('change-page', 'category')
-}
-
-function pickSearchResult(projectId) {
-  dropdownOpen.value = false
-  mobileOpen.value = false
-  emit('open-project', projectId)
+  closeMenus()
+  router.push({ name: 'category', query: { q: searchQuery.value.trim() || undefined } })
 }
 
 function handleGlobalKeydown(e) {

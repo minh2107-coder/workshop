@@ -40,7 +40,7 @@ npm run build
 
 ## Tài khoản và phân quyền
 
-Chạy `npm run dev`, mở `/signup` để tạo tài khoản client hoặc `/login` để đăng nhập. Nút chính ở đầu trang hiển thị **Đăng nhập** khi chưa có phiên. Sau khi đăng nhập, người dùng trở về trang chủ. Tại cùng vị trí, client thấy **Đăng ký thực hành** và admin thấy **Quản trị**.
+Chạy `npm run dev`, mở `/signup` để tạo tài khoản client hoặc `/login` để đăng nhập. Nút chính ở đầu trang hiển thị **Đăng nhập** khi chưa có phiên. Sau khi đăng nhập, người dùng trở về trang chủ và nút chính đổi thành **Đăng xuất** cho cả client và admin. Chỉ admin thấy mục **Quản trị** trong thanh điều hướng. Client đăng ký thực hành từ nội dung trang.
 
 Để cấp quyền admin, đăng ký tài khoản mình kiểm soát, sau đó chạy trên máy chủ:
 

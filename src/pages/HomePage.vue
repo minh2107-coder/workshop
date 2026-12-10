@@ -1,15 +1,7 @@
 <template>
   <div>
     <!-- Hero Banner với Studio Console tương tác -->
-<<<<<<< HEAD
-    <HeroBanner />
-=======
-    <HeroBanner
-      @change-page="$emit('change-page', $event)"
-      @open-project="$emit('open-project', $event)"
-      @open-booking="$emit('open-booking', $event)"
-    />
->>>>>>> e1736d1bd818d968d5839362fdf73c6afaffe5bf
+    <HeroBanner @open-booking="$emit('open-booking', $event)" />
 
     <!-- Dải công nghệ & tiêu chuẩn thực hành tại xưởng -->
     <section class="tech-strip">

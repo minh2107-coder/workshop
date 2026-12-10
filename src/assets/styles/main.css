@@ -2397,9 +2397,6 @@ a {
 }
 
 @media (max-width: 680px) {
-  .nav-actions > .btn-primary {
-    display: none;
-  }
   .hero-metrics {
     grid-template-columns: 1fr;
   }

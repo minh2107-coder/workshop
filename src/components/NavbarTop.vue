@@ -33,7 +33,6 @@
         >
           {{ link.label }}
         </RouterLink>
-        <AccountAction class="nav-link" />
       </nav>
 
       <!-- Search, Theme Switcher & Primary CTA -->
@@ -97,7 +96,7 @@
         </button>
 
         <RouterLink v-if="!currentUser" to="/login" class="btn btn-primary btn-sm">Đăng nhập</RouterLink>
-        <PracticeAction v-else class="btn btn-primary btn-sm" @book="closeMenus(); $emit('open-booking')" />
+        <AccountAction v-else class="btn btn-primary btn-sm" />
 
         <button
           type="button"
@@ -139,13 +138,11 @@
       >
         {{ link.label }}
       </RouterLink>
-      <AccountAction class="nav-link" />
     </div>
   </header>
 </template>
 
 <script setup>
-import PracticeAction from '@/components/PracticeAction.vue'
 import AccountAction from '@/components/AccountAction.vue'
 import { currentUser } from '@/auth'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -157,19 +154,23 @@ defineProps({
   theme: { type: String, default: 'light' },
 })
 
-defineEmits(['open-booking', 'toggle-theme'])
+defineEmits(['toggle-theme'])
 
 const route = useRoute()
 const router = useRouter()
 const searchQuery = useCatalogSearch()
 const activeLink = computed(() => (route.path.replace(/\/$/, '') || '/') + route.hash)
-const navLinks = [
+const publicLinks = [
   { to: '/', label: 'Trang chủ' },
   { to: '/projects', label: 'Thư viện dự án' },
   { to: '/workshop', label: 'Không gian xưởng' },
   { to: '/#du-an-moi', label: 'Dự án mới' },
   { to: '/#lich-workshop', label: 'Lịch Workshop' },
 ]
+
+const navLinks = computed(() => currentUser.value?.role === 'admin'
+  ? [...publicLinks, { to: '/admin', label: 'Quản trị' }]
+  : publicLinks)
 
 const mobileOpen = ref(false)
 const dropdownOpen = ref(false)

@@ -14,7 +14,7 @@ test('the header has one primary action for each account state', async (t) => {
   const { default: App } = await vite.ssrLoadModule('/src/App.vue')
   const { createWorkshopRouter } = await vite.ssrLoadModule('/src/router.js')
 
-  for (const [role, label] of [[null, 'Đăng nhập'], ['client', 'Đăng ký thực hành'], ['admin', 'Quản trị']]) {
+  for (const role of [null, 'client', 'admin']) {
     user = role && { email: 'tester@example.test', role }
     const router = createWorkshopRouter(createMemoryHistory())
     const app = createSSRApp(App).use(router)
@@ -22,10 +22,12 @@ test('the header has one primary action for each account state', async (t) => {
     const html = await renderToString(app)
     const header = html.split('</header>')[0]
     const actions = header.split('class="nav-actions"')[1]
-    assert.ok(actions.includes(label))
+    assert.ok(actions.includes(role ? 'Đăng xuất' : 'Đăng nhập'))
+    assert.equal((header.match(/Đăng xuất/g) || []).length, role ? 1 : 0)
     assert.equal((header.match(/href="\/login"/g) || []).length, role ? 0 : 1)
-    assert.equal(header.includes('Đăng ký thực hành'), role === 'client')
-    assert.equal(header.includes('href="/admin"'), role === 'admin')
+    assert.ok(!header.includes('Đăng ký thực hành'))
+    assert.equal(header.split('</nav>')[0].includes('href="/admin"'), role === 'admin')
+    assert.ok(!actions.includes('href="/admin"'))
     assert.equal(html.includes('Giữ chỗ tham gia'), role === 'client')
   }
 })

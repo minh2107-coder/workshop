@@ -22,7 +22,6 @@
           </p>
 
           <div class="hero-cta-row">
-<<<<<<< HEAD
             <RouterLink class="btn btn-primary btn-lg" to="/projects">
               Khám phá kho dự án
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -32,17 +31,12 @@
             <RouterLink class="btn btn-outline btn-lg" to="/workshop">
               Tìm hiểu về xưởng
             </RouterLink>
-=======
-            <button type="button" class="btn btn-primary btn-lg" @click="$emit('open-booking')">
+            <PracticeAction class="btn btn-primary btn-lg" @book="$emit('open-booking')">
               Đăng ký buổi thực hành miễn phí
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
-            </button>
-            <button type="button" class="btn btn-outline btn-lg" @click="$emit('change-page', 'category')">
-              Khám phá kho dự án
-            </button>
->>>>>>> e1736d1bd818d968d5839362fdf73c6afaffe5bf
+            </PracticeAction>
           </div>
 
           <div class="hero-conversion-note">
@@ -237,12 +231,10 @@
 
 <script setup>
 import { ref } from 'vue'
+import PracticeAction from '@/components/PracticeAction.vue'
 
-<<<<<<< HEAD
-=======
-defineEmits(['change-page', 'open-project', 'open-booking'])
+defineEmits(['open-booking'])
 
->>>>>>> e1736d1bd818d968d5839362fdf73c6afaffe5bf
 const activeMode = ref('preview')
 const viewport = ref('desktop')
 </script>

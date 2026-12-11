@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { authRequest } from '@/auth'
-import studioImage from '@/assets/images/hero-weblab.svg'
 
 const props = defineProps({ signup: Boolean })
 const router = useRouter()
@@ -33,9 +32,11 @@ async function submit() {
 
 <template>
   <main class="auth-page">
-    <RouterLink class="brand-name auth-home" to="/" aria-label="WebCraft – Trang chủ">WebCraft <span class="brand-tag">LAB</span></RouterLink>
+    <RouterLink class="brand-name auth-home" to="/" aria-label="WebCraft – Trang chủ">
+      <img class="brand-mark" src="/images/fpt-polytechnic.webp" width="640" height="465" alt="FPT Polytechnic" />
+      WebCraft <span class="brand-tag">LAB</span></RouterLink>
     <div class="auth-layout">
-      <div class="auth-art" aria-hidden="true"><img :src="studioImage" alt="" /></div>
+      <div class="auth-art" aria-hidden="true"><img src="/images/hero-weblab.svg" alt="" /></div>
       <section class="auth-panel" aria-labelledby="auth-title">
         <h1 id="auth-title" class="section-title">{{ title }}</h1>
         <form @submit.prevent="submit">
@@ -68,7 +69,7 @@ async function submit() {
 .auth-page { max-width: 940px; margin: 0 auto; padding: clamp(24px, 7vh, 80px) 20px; }
 .auth-home { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; }
 .auth-layout { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-surface); box-shadow: var(--shadow-soft); }
-.auth-art { display: grid; align-items: center; background: #eef2ff; }
+.auth-art { display: grid; align-items: center; background: var(--bg-tint-primary); }
 .auth-art img { width: 100%; }
 .auth-panel { padding: clamp(24px, 4vw, 48px); }
 form { margin-top: 28px; }

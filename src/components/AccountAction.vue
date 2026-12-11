@@ -11,7 +11,7 @@ async function logout() {
   pending.value = true
   try {
     await authRequest('logout', {})
-    await router.replace('/login')
+    await router.replace('/')
   } catch {
     window.alert('Chưa thể đăng xuất. Vui lòng thử lại.')
   } finally {
@@ -22,4 +22,5 @@ async function logout() {
 
 <template>
   <button v-if="currentUser" type="button" :disabled="pending" @click="logout">Đăng xuất</button>
+  <RouterLink v-else to="/login">Đăng nhập</RouterLink>
 </template>

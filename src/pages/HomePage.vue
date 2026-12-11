@@ -9,12 +9,12 @@
         <div class="tech-strip-inner">
           <span class="tech-strip-label">Chuẩn kỹ thuật tại xưởng</span>
           <div class="tech-pills">
-            <span class="tech-pill"><span class="tech-dot" style="background: #4f46e5" />HTML5 Semantic</span>
-            <span class="tech-pill"><span class="tech-dot" style="background: #0ea5e9" />CSS Grid 12-Col</span>
+            <span class="tech-pill"><span class="tech-dot" style="background: var(--brand-primary)" />HTML5 Semantic</span>
+            <span class="tech-pill"><span class="tech-dot" style="background: var(--brand-accent)" />CSS Grid 12-Col</span>
             <span class="tech-pill"><span class="tech-dot" style="background: #10b981" />Vue 3 Composition</span>
             <span class="tech-pill"><span class="tech-dot" style="background: #f59e0b" />Design Tokens</span>
-            <span class="tech-pill"><span class="tech-dot" style="background: #8b5cf6" />Figma to Code</span>
-            <span class="tech-pill"><span class="tech-dot" style="background: #ec4899" />Responsive UI</span>
+            <span class="tech-pill"><span class="tech-dot" style="background: #ff8b36" />Figma to Code</span>
+            <span class="tech-pill"><span class="tech-dot" style="background: #ffad68" />Responsive UI</span>
           </div>
         </div>
       </div>
@@ -36,48 +36,13 @@
         </div>
 
         <div class="grid-12 proof-grid">
-          <article class="proof-card col-4 col-md-6 col-sm-12">
+          <article v-for="(review, index) in TESTIMONIALS" :key="review.id" class="proof-card col-4 col-sm-12" :class="index % 3 === 2 ? 'col-md-12' : 'col-md-6'">
             <div class="proof-quote-mark" aria-hidden="true">“</div>
-            <div class="proof-stars" aria-label="5 trên 5 sao">★★★★★</div>
-            <blockquote>
-              Mentor chỉ ra chính xác lỗi layout và cách tách component. Sau buổi học, tôi có thêm một dự án portfolio hoàn chỉnh để demo.
-            </blockquote>
+            <div class="proof-stars" :aria-label="review.rating + ' trên 5 sao'">{{ '★'.repeat(review.rating) }}</div>
+            <blockquote>{{ review.quote }}</blockquote>
             <div class="proof-person">
-              <span class="proof-avatar proof-avatar-indigo">TN</span>
-              <div>
-                <strong>Trần Ngọc</strong>
-                <span>Frontend Fresher · Học viên Cohort 08</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="proof-card col-4 col-md-6 col-sm-12">
-            <div class="proof-quote-mark" aria-hidden="true">“</div>
-            <div class="proof-stars" aria-label="5 trên 5 sao">★★★★★</div>
-            <blockquote>
-              Mình thích cách xưởng yêu cầu làm theo đặc tả thay vì copy code. Dự án SaaS Dashboard giúp mình tự tin hơn khi phỏng vấn.
-            </blockquote>
-            <div class="proof-person">
-              <span class="proof-avatar proof-avatar-cyan">MA</span>
-              <div>
-                <strong>Minh Anh</strong>
-                <span>UI Developer · Học viên Cohort 07</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="proof-card col-4 col-md-12">
-            <div class="proof-quote-mark" aria-hidden="true">“</div>
-            <div class="proof-stars" aria-label="5 trên 5 sao">★★★★★</div>
-            <blockquote>
-              Buổi Mentor Review rất cụ thể: màu sắc, spacing, responsive và accessibility đều được kiểm tra từng phần.
-            </blockquote>
-            <div class="proof-person">
-              <span class="proof-avatar proof-avatar-emerald">QH</span>
-              <div>
-                <strong>Quốc Huy</strong>
-                <span>Web Designer · Học viên Cohort 06</span>
-              </div>
+              <span class="proof-avatar" :class="'proof-avatar-' + ['indigo', 'cyan', 'emerald'][index % 3]">{{ review.initials }}</span>
+              <div><strong>{{ review.name }}</strong><span>{{ review.description }}</span></div>
             </div>
           </article>
         </div>
@@ -110,7 +75,7 @@
           <div class="col-7 col-md-12">
             <div class="bento-card bento-card-dark">
               <div>
-                <div class="bento-icon" style="background: rgba(99, 102, 241, 0.22); color: #a5b4fc">
+                <div class="bento-icon" style="background: #fff; color: #181818">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="7" height="7" rx="1.5" />
                     <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -126,13 +91,13 @@
 
               <div class="bento-visual-box" style="background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12)">
                 <div class="token-swatch-row">
-                  <span class="token-swatch" style="background: rgba(15, 23, 42, 0.8); color: #f8fafc; border-color: rgba(255, 255, 255, 0.12)">
-                    <span class="swatch-dot" style="background: #4f46e5" /> --brand-primary
+                  <span class="token-swatch" style="background: #232326; color: #f8fafc; border-color: rgba(255, 255, 255, 0.12)">
+                    <span class="swatch-dot" style="background: var(--brand-primary)" /> --brand-primary
                   </span>
-                  <span class="token-swatch" style="background: rgba(15, 23, 42, 0.8); color: #f8fafc; border-color: rgba(255, 255, 255, 0.12)">
-                    <span class="swatch-dot" style="background: #0ea5e9" /> --brand-accent
+                  <span class="token-swatch" style="background: #232326; color: #f8fafc; border-color: rgba(255, 255, 255, 0.12)">
+                    <span class="swatch-dot" style="background: var(--brand-accent)" /> --brand-accent
                   </span>
-                  <span class="token-swatch" style="background: rgba(15, 23, 42, 0.8); color: #f8fafc; border-color: rgba(255, 255, 255, 0.12)">
+                  <span class="token-swatch" style="background: #232326; color: #f8fafc; border-color: rgba(255, 255, 255, 0.12)">
                     <span class="swatch-dot" style="background: #10b981" /> grid-cols: 12
                   </span>
                 </div>
@@ -339,8 +304,9 @@
           </RouterLink>
         </div>
 
+        <p v-if="!openWorkshopSessions.length">Chưa có buổi workshop sắp tới.</p>
         <div class="grid-12">
-          <div v-for="session in WORKSHOP_SESSIONS" :key="session.id" class="col-4 col-md-6 col-sm-12">
+          <div v-for="session in openWorkshopSessions" :key="session.id" class="col-4 col-md-6 col-sm-12">
             <article class="session-card">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
                 <span class="badge badge-cyan">{{ session.format }}</span>
@@ -369,9 +335,10 @@
               <PracticeAction
                 class="btn btn-primary btn-sm"
                 style="width: 100%"
-                @book="$emit('open-booking', session.projectId)"
+                v-if="session.projectId" :disabled="session.takenSeats >= session.totalSeats"
+                @book="$emit('open-booking', session.projectId, session.id)"
               >
-                Giữ chỗ tham gia
+                {{ session.takenSeats >= session.totalSeats ? 'Đã hết chỗ' : 'Giữ chỗ tham gia' }}
               </PracticeAction>
             </article>
           </div>
@@ -389,7 +356,7 @@
               <h2 style="margin: 0 0 10px; font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.2">
                 Trải nghiệm 1 buổi thực hành miễn phí tại WebCraft Studio
               </h2>
-              <p style="margin: 0; font-size: 15px; color: #cbd5e1">
+              <p style="margin: 0; font-size: 15px; color: var(--text-secondary)">
                 Chọn đề tài bạn yêu thích, mang laptop đến không gian xưởng hoặc tham gia Online để tự tay dựng nên website đầu tiên chuẩn mực.
               </p>
             </div>
@@ -399,7 +366,6 @@
               </PracticeAction>
               <RouterLink
                 class="btn btn-outline btn-lg"
-                style="background: rgba(255, 255, 255, 0.08); color: #ffffff; border-color: rgba(255, 255, 255, 0.24)"
                 to="/projects"
               >
                 Duyệt kho dự án
@@ -417,7 +383,7 @@ import PracticeAction from '@/components/PracticeAction.vue'
 import { computed } from 'vue'
 import HeroBanner from '@/components/HeroBanner.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
-import { PROJECTS, WORKSHOP_SESSIONS } from '@/data/projects'
+import { PROJECTS, openWorkshopSessions, TESTIMONIALS } from '@/data/projects'
 
 defineProps({
   savedIds: { type: Array, default: () => [] },

@@ -50,7 +50,7 @@
               Lựa chọn lộ trình phù hợp với xuất phát điểm của bạn để thực hành có hệ thống.
             </p>
           </div>
-          <PracticeAction class="btn btn-primary btn-sm" @book="$emit('open-booking')">
+          <PracticeAction class="btn btn-primary btn-sm" @book="$emit('open-booking', 'workshop-intro')">
             Đăng ký tư vấn lộ trình
           </PracticeAction>
         </div>
@@ -126,7 +126,8 @@
             <span class="section-kicker">Buổi Lab sắp mở</span>
             <h2 class="section-title" style="margin-bottom: 20px">Lịch sinh hoạt tuần này</h2>
             <div style="display: flex; flex-direction: column; gap: 14px">
-              <div v-for="session in WORKSHOP_SESSIONS" :key="session.id" class="session-card">
+              <p v-if="!openWorkshopSessions.length">Chưa có buổi workshop sắp tới.</p>
+              <div v-for="session in openWorkshopSessions" :key="session.id" class="session-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
                   <span class="badge badge-cyan">{{ session.format }}</span>
                   <span class="mono" style="font-size: 12px; color: var(--text-muted)">
@@ -136,8 +137,8 @@
                 <strong style="font-family: var(--font-display); font-size: 16px">{{ session.title }}</strong>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
                   <span style="font-size: 13px; color: var(--text-secondary)">{{ session.date }} · Mentor {{ session.mentor }}</span>
-                  <PracticeAction class="btn btn-primary btn-sm" @book="$emit('open-booking', session.projectId)">
-                    Giữ chỗ
+                  <PracticeAction class="btn btn-primary btn-sm" v-if="session.projectId" :disabled="session.takenSeats >= session.totalSeats" @book="$emit('open-booking', session.projectId, session.id)">
+                    {{ session.takenSeats >= session.totalSeats ? 'Đã hết chỗ' : 'Giữ chỗ' }}
                   </PracticeAction>
                 </div>
               </div>
@@ -183,7 +184,7 @@
 <script setup>
 import PracticeAction from '@/components/PracticeAction.vue'
 import { ref } from 'vue'
-import { WORKSHOP_FAQS, WORKSHOP_MENTORS, WORKSHOP_SESSIONS, WORKSHOP_TRACKS } from '@/data/projects'
+import { WORKSHOP_FAQS, WORKSHOP_MENTORS, openWorkshopSessions, WORKSHOP_TRACKS } from '@/data/projects'
 
 defineEmits(['open-booking'])
 

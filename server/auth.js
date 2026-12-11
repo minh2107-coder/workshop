@@ -1,6 +1,8 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import express from 'express'
+import { projectRoutes } from './projects.js'
+import { resources } from './resources.js'
 import { rateLimit } from 'express-rate-limit'
 
 const deriveKey = promisify(scrypt)
@@ -13,13 +15,12 @@ function sessionHash(req) {
   return token ? hashToken(token) : ''
 }
 
-export function createAuth(db, { secureCookies = false } = {}) {
+export function createAuth(accounts, { database, secureCookies = false } = {}) {
   const app = express()
   app.disable('x-powered-by')
 
   function currentUser(req) {
-    return db.prepare(`SELECT a.email, a.role FROM sessions s JOIN accounts a ON a.email = s.email
-      WHERE s.token_hash = ? AND s.expires > ?`).get(sessionHash(req), Date.now()) ?? null
+    return accounts.sessionUser(sessionHash(req))
   }
 
   function cookieOptions(req) {
@@ -35,11 +36,11 @@ export function createAuth(db, { secureCookies = false } = {}) {
 
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store')
-    if (req.method === 'POST' && (!req.is('application/json') || req.get('Sec-Fetch-Site') === 'cross-site')) {
+    if (['POST', 'PATCH', 'DELETE'].includes(req.method) && (!req.is('application/json') || req.get('Sec-Fetch-Site') === 'cross-site')) {
       return res.status(403).json({ message: 'Yêu cầu không hợp lệ.' })
     }
     next()
-  }, express.json({ limit: '4kb' }))
+  }, projectRoutes(database, currentUser), express.json({ limit: '4kb' }))
 
   app.get('/api/session', (req, res) => res.json({ user: currentUser(req) }))
   app.get('/api/admin/session', (req, res) => {
@@ -65,38 +66,33 @@ export function createAuth(db, { secureCookies = false } = {}) {
       return res.status(400).json({ message: 'Mật khẩu cần ít nhất 12 ký tự.' })
     }
 
-    const account = signup ? null : db.prepare('SELECT * FROM accounts WHERE email = ?').get(email)
-    const salt = account?.salt ?? randomBytes(16).toString('hex')
+    const existing = signup ? null : accounts.findUser(email)
+    const salt = existing?.salt ?? randomBytes(16).toString('hex')
     const key = await deriveKey(password, salt, 64, { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 })
-    if (!signup && (!account || !timingSafeEqual(account.password_hash, key))) {
+    if (!signup && (!['admin', 'client'].includes(existing?.role) || !/^[a-f0-9]{128}$/i.test(existing.password_hash) ||
+        !timingSafeEqual(Buffer.from(existing.password_hash, 'hex'), key))) {
       return res.status(401).json({ message: 'Email hoặc mật khẩu chưa đúng.' })
     }
 
+    const account = signup
+      ? { email, role: 'client', salt, password_hash: key.toString('hex') }
+      : existing
     const token = randomBytes(32).toString('hex')
-    db.exec('BEGIN IMMEDIATE')
-    try {
-      if (signup) {
-        const inserted = db.prepare('INSERT INTO accounts(email, salt, password_hash) VALUES (?, ?, ?) ON CONFLICT(email) DO NOTHING').run(email, salt, key)
-        if (!inserted.changes) {
-          db.exec('ROLLBACK')
-          return res.status(409).json({ message: 'Không thể tạo tài khoản với email này. Hãy thử đăng nhập.' })
-        }
-      }
-      db.prepare('DELETE FROM sessions WHERE token_hash = ? OR expires <= ?').run(sessionHash(req), Date.now())
-      db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(hashToken(token), email, Date.now() + lifetime)
-      db.exec('COMMIT')
-    } catch (error) {
-      db.exec('ROLLBACK')
-      throw error
+    const issued = await accounts.startSession(account, signup, hashToken(token), sessionHash(req), Date.now() + lifetime)
+    if (!issued) {
+      return signup
+        ? res.status(409).json({ message: 'Không thể tạo tài khoản với email này. Hãy thử đăng nhập.' })
+        : res.status(401).json({ message: 'Tài khoản đã thay đổi. Vui lòng đăng nhập lại.' })
     }
     res.cookie(cookieName, token, { ...cookieOptions(req), maxAge: lifetime })
-    res.status(signup ? 201 : 200).json({ user: { email, role: signup ? 'client' : account.role } })
+    res.status(signup ? 201 : 200).json({ user: { email, role: account.role } })
   })
 
-  app.post('/api/logout', (req, res) => {
-    db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sessionHash(req))
+  app.post('/api/logout', async (req, res) => {
+    await accounts.revokeSession(sessionHash(req))
     res.clearCookie(cookieName, cookieOptions(req)).json({ user: null })
   })
+  app.use('/api', resources(database, currentUser, cookieOptions))
   app.use('/api', (_req, res) => res.status(404).json({ message: 'Không tìm thấy API.' }))
   app.use((error, _req, res, _next) => {
     if (error.status === 400 || error.status === 413) return res.status(error.status).json({ message: 'Dữ liệu không hợp lệ.' })

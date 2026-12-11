@@ -146,7 +146,7 @@
                 <div class="mini-ui-nav">
                   <div class="mini-ui-logo">
                     <span
-                      style="width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #4f46e5, #0ea5e9); display: inline-block"
+                      style="width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #ff6900, #ff952e); display: inline-block"
                     />
                     <span>studio.webcraft</span>
                   </div>
@@ -162,7 +162,7 @@
                     <div>
                       <span
                         class="mono"
-                        style="font-size: 10px; font-weight: 700; color: var(--brand-primary); text-transform: uppercase"
+                        style="font-size: 10px; font-weight: 700; color: var(--text-main); text-transform: uppercase"
                       >
                         Blueprint #01 · Responsive
                       </span>
@@ -179,17 +179,17 @@
 
                 <div class="mini-ui-cards">
                   <div class="mini-ui-card">
-                    <div class="mini-ui-thumb" style="background: linear-gradient(135deg, #4f46e5, #818cf8)" />
+                    <div class="mini-ui-thumb" style="background: linear-gradient(135deg, #ff6900, #ff974b)" />
                     <div style="font-size: 11.5px; font-weight: 700; color: var(--text-main)">E-Commerce UI</div>
                     <div style="font-size: 10.5px; color: var(--text-muted)">Vue 3 · Grid 12</div>
                   </div>
                   <div class="mini-ui-card">
-                    <div class="mini-ui-thumb" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8)" />
+                    <div class="mini-ui-thumb" style="background: linear-gradient(135deg, #ff942e, #ffbe79)" />
                     <div style="font-size: 11.5px; font-weight: 700; color: var(--text-main)">SaaS Analytics</div>
                     <div style="font-size: 10.5px; color: var(--text-muted)">Dark / Light Mode</div>
                   </div>
                   <div class="mini-ui-card">
-                    <div class="mini-ui-thumb" style="background: linear-gradient(135deg, #10b981, #34d399)" />
+                    <div class="mini-ui-thumb" style="background: linear-gradient(135deg, #ffb168, #ffe0b9)" />
                     <div style="font-size: 11.5px; font-weight: 700; color: var(--text-main)">Bento Landing</div>
                     <div style="font-size: 10.5px; color: var(--text-muted)">HTML5 · Modern CSS</div>
                   </div>
@@ -217,7 +217,8 @@
               <RouterLink
                 class="btn btn-ghost btn-sm"
                 style="padding: 4px 10px; font-size: 12px; color: var(--brand-primary)"
-                :to="{ name: 'detail', params: { projectId: 'saas-analytics' } }"
+                v-if="sampleProject"
+                :to="{ name: 'detail', params: { projectId: sampleProject.id } }"
               >
                 Mở Blueprint mẫu →
               </RouterLink>
@@ -230,11 +231,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { PROJECTS } from '@/data/projects'
+import { computed, ref } from 'vue'
 import PracticeAction from '@/components/PracticeAction.vue'
 
 defineEmits(['open-booking'])
 
+const sampleProject = computed(() => PROJECTS.find(project => project.id === 'saas-analytics') ?? PROJECTS[0])
 const activeMode = ref('preview')
 const viewport = ref('desktop')
 </script>

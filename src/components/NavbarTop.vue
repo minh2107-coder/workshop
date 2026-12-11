@@ -3,14 +3,7 @@
     <div class="container navbar-inner">
       <!-- Brand Logo -->
       <RouterLink to="/" class="brand-logo" aria-label="WebCraft – Trang chủ" @click="closeMenus">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="3" />
-            <path d="M3 9h18" />
-            <path d="M9.5 13.5 7.5 15.5l2 2" />
-            <path d="m14.5 13.5 2 2-2 2" />
-          </svg>
-        </span>
+        <img class="brand-mark" src="/images/fpt-polytechnic.webp" width="640" height="465" alt="FPT Polytechnic" />
         <div class="brand-text">
           <div class="brand-name-row">
             <span class="brand-name">WebCraft</span>
@@ -95,13 +88,13 @@
           </svg>
         </button>
 
-        <RouterLink v-if="!currentUser" to="/login" class="btn btn-primary btn-sm">Đăng nhập</RouterLink>
-        <AccountAction v-else class="btn btn-primary btn-sm" />
+        <AccountAction class="btn btn-primary btn-sm" />
 
         <button
           type="button"
           class="btn-icon mobile-menu-btn"
-          aria-label="Mở menu điều hướng"
+          :aria-label="mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'"
+          :aria-expanded="mobileOpen"
           @click="mobileOpen = !mobileOpen"
         >
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -113,7 +106,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div v-if="mobileOpen" class="mobile-drawer">
+    <nav v-if="mobileOpen" class="mobile-drawer" aria-label="Điều hướng di động">
       <div class="catalog-search-input" style="margin-bottom: 6px">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8" />
@@ -138,7 +131,7 @@
       >
         {{ link.label }}
       </RouterLink>
-    </div>
+    </nav>
   </header>
 </template>
 
@@ -170,7 +163,7 @@ const publicLinks = [
 
 const navLinks = computed(() => currentUser.value?.role === 'admin'
   ? [...publicLinks, { to: '/admin', label: 'Quản trị' }]
-  : publicLinks)
+  : currentUser.value?.role === 'client' ? [...publicLinks, { to: '/my-bookings', label: 'Lịch của tôi' }] : publicLinks)
 
 const mobileOpen = ref(false)
 const dropdownOpen = ref(false)

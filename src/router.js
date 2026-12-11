@@ -1,10 +1,12 @@
 import { createRouter } from 'vue-router'
 import { authRequest, currentUser } from '@/auth'
+import { loadCatalog } from '@/data/projects'
 import AuthPage from '@/pages/AuthPage.vue'
 import HomePage from '@/pages/HomePage.vue'
 import CategoryPage from '@/pages/CategoryPage.vue'
 import ProjectDetailPage from '@/pages/ProjectDetailPage.vue'
 import WorkshopSpacePage from '@/pages/WorkshopSpacePage.vue'
+import MyBookingsPage from '@/pages/MyBookingsPage.vue'
 import AdminDashboardPage from '@/pages/AdminDashboardPage.vue'
 
 export function createWorkshopRouter(history) {
@@ -17,6 +19,7 @@ export function createWorkshopRouter(history) {
       { path: '/workshop', name: 'workshop', component: WorkshopSpacePage },
       { path: '/login', name: 'login', component: AuthPage },
       { path: '/signup', name: 'signup', component: AuthPage, props: { signup: true } },
+      { path: '/my-bookings', name: 'my-bookings', component: MyBookingsPage },
       { path: '/admin', name: 'admin', component: AdminDashboardPage },
       { path: '/:pathMatch(.*)*', redirect: '/' },
     ],
@@ -46,6 +49,8 @@ export function createWorkshopRouter(history) {
       }
       if (authPage && currentUser.value) return currentUser.value.role === 'admin' ? '/admin' : '/'
     }
+    if (to.name === 'my-bookings' && currentUser.value?.role !== 'client') return currentUser.value ? '/' : '/login'
+    if (!authPage) await loadCatalog(to.path !== from.path)
   })
   return router
 }

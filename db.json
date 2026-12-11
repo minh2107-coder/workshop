@@ -1,0 +1,757 @@
+{
+  "users": [
+    {
+      "id": "user-admin",
+      "email": "admin@gmail.com",
+      "role": "admin",
+      "salt": "046fbce53a393fc893813dc642e5d228",
+      "password_hash": "e89e1cf6a90fbef991ec555ef4aff3b47e4066f29299153378ce03304de2e0651ed2f6966faf05ae1136468227f8c5dfe6f4572d6d76708e9c607734451cc890"
+    },
+    {
+      "id": "user-client",
+      "email": "client@gmail.com",
+      "role": "client",
+      "salt": "a1d93ed969a3eb12998d0b79c1e1a5d8",
+      "password_hash": "9b0b323983743b47ba0f919d27a7f7c9580b42bede5c6c440835d5c2afbb21b84825402b8fa05538802ea84b253203ff5711fb5e68e4c1858f30ce7868b880d1"
+    }
+  ],
+  "categories": [
+    {
+      "id": "thuong-mai-dien-tu",
+      "name": "Thương mại điện tử"
+    },
+    {
+      "id": "dashboard-quan-tri",
+      "name": "Dashboard & Quản trị"
+    },
+    {
+      "id": "landing-page",
+      "name": "Landing Page"
+    },
+    {
+      "id": "giao-duc-lms",
+      "name": "Giáo dục & LMS"
+    },
+    {
+      "id": "dat-lich-dich-vu",
+      "name": "Đặt lịch & Dịch vụ"
+    },
+    {
+      "id": "portfolio-blog",
+      "name": "Portfolio & Blog"
+    }
+  ],
+  "projects": [
+    {
+      "id": "ecommerce-minimal",
+      "title": "Vendure Storefront",
+      "category": "Thương mại điện tử",
+      "image": "/images/projects/vendure/electronics.webp",
+      "gallery": [
+        {
+          "label": "Trang chủ cửa hàng",
+          "src": "/images/projects/vendure/home.webp",
+          "sourceUrl": "https://tanstack.vendure.io/en"
+        },
+        {
+          "label": "Bộ sưu tập thiết bị điện tử",
+          "src": "/images/projects/vendure/electronics.webp",
+          "sourceUrl": "https://tanstack.vendure.io/en/collection/electronics"
+        },
+        {
+          "label": "Trang chi tiết laptop",
+          "src": "/images/projects/vendure/laptop.webp",
+          "sourceUrl": "https://tanstack.vendure.io/en/product/laptop"
+        },
+        {
+          "label": "Bộ sưu tập thể thao và ngoài trời",
+          "src": "/images/projects/vendure/outdoors.webp",
+          "sourceUrl": "https://tanstack.vendure.io/en/collection/sports-outdoor"
+        }
+      ],
+      "duration": "6 giờ thực hành",
+      "durationHours": 6,
+      "level": "Cơ bản",
+      "techStack": "TanStack Start · Vendure",
+      "tags": [
+        "TanStack Start",
+        "Vendure",
+        "Responsive"
+      ],
+      "badgeText": "Dự án mới",
+      "views": 4820,
+      "viewsText": "4.8k",
+      "isNew": true,
+      "isPopular": false,
+      "format": "Miễn phí Blueprint · Có lớp cuối tuần",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Desktop · Tablet · Mobile",
+      "shortDesc": "Cửa hàng demo chính thức của Vendure. Bạn có thể duyệt bộ sưu tập, xem giá và thông tin từng sản phẩm.",
+      "overview": "Dùng cửa hàng Vendure làm mẫu để thực hành cách đưa người mua từ trang chủ đến danh mục và trang sản phẩm. So sánh cách ảnh, tên hàng và giá được trình bày trong từng màn hình.",
+      "highlights": [
+        "Tổ chức lưới sản phẩm theo bộ sưu tập.",
+        "Đặt ảnh, giá và nút chọn hàng cạnh nhau trên trang chi tiết."
+      ],
+      "codeSnippet": "<section class=\"container grid-12\">\n  <aside class=\"col-3 col-md-12 filter-panel\">\n    <FilterSidebar v-model=\"filters\" />\n  </aside>\n  <div class=\"col-9 col-md-12 grid-12\">\n    <ProductCard\n      v-for=\"item in filteredProducts\"\n      :key=\"item.id\"\n      class=\"col-4 col-md-6 col-sm-12\"\n      :product=\"item\"\n    />\n  </div>\n</section>",
+      "checklist": [
+        "Mỗi thẻ dẫn đến đúng sản phẩm.",
+        "Tên và giá vẫn đọc được trên màn hình nhỏ.",
+        "Người dùng có thể quay lại danh mục bằng bàn phím."
+      ],
+      "mentor": {
+        "name": "Hoàng Anh",
+        "role": "Senior Frontend Engineer · Mentor UI Architecture",
+        "initials": "HA",
+        "experience": "10 năm thiết kế & xây dựng giao diện Web Production"
+      },
+      "categoryId": "thuong-mai-dien-tu",
+      "mentorId": "hoang-anh",
+      "projectUrl": "https://tanstack.vendure.io/en",
+      "repositoryUrl": "https://github.com/vendurehq/tanstack-starter-vendure",
+      "revision": 1
+    },
+    {
+      "id": "saas-analytics",
+      "title": "Tabler",
+      "category": "Dashboard & Quản trị",
+      "image": "/images/projects/tabler/dashboard.webp",
+      "gallery": [
+        {
+          "label": "Dashboard tổng quan",
+          "src": "/images/projects/tabler/dashboard.webp",
+          "sourceUrl": "https://preview.tabler.io/"
+        },
+        {
+          "label": "Dashboard quản lý khách hàng",
+          "src": "/images/projects/tabler/crm.webp",
+          "sourceUrl": "https://preview.tabler.io/dashboard-crm.html"
+        },
+        {
+          "label": "Bộ biểu đồ dữ liệu",
+          "src": "/images/projects/tabler/charts.webp",
+          "sourceUrl": "https://preview.tabler.io/charts.html"
+        },
+        {
+          "label": "Bảng dữ liệu",
+          "src": "/images/projects/tabler/tables.webp",
+          "sourceUrl": "https://preview.tabler.io/tables.html"
+        }
+      ],
+      "duration": "8 giờ thực hành",
+      "durationHours": 8,
+      "level": "Trung cấp",
+      "techStack": "Bootstrap · Sass",
+      "tags": [
+        "Bootstrap",
+        "Sass",
+        "Responsive"
+      ],
+      "badgeText": "Dự án mới",
+      "views": 5390,
+      "viewsText": "5.4k",
+      "isNew": true,
+      "isPopular": true,
+      "format": "Kèm Starter Repo · Mentor Review 1:1",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Wide Desktop · Tablet · Mobile",
+      "shortDesc": "Bộ giao diện quản trị của Tabler với dashboard tổng quan, CRM, biểu đồ và bảng dữ liệu.",
+      "overview": "Đọc các chỉ số trên dashboard mẫu rồi so sánh cách Tabler trình bày biểu đồ, bảng và các thẻ tóm tắt. Bài thực hành tập trung vào thứ tự đọc và khả năng quét dữ liệu.",
+      "highlights": [
+        "Nhóm các chỉ số liên quan vào cùng một thẻ.",
+        "Chọn cách trình bày phù hợp cho dữ liệu dạng bảng và chuỗi thời gian."
+      ],
+      "codeSnippet": ".dashboard-shell {\n  display: grid;\n  grid-template-columns: 248px minmax(0, 1fr);\n  min-height: 100vh;\n}\n.kpi-row {\n  display: grid;\n  grid-template-columns: repeat(12, minmax(0, 1fr));\n  gap: 20px;\n}",
+      "checklist": [
+        "Mỗi chỉ số có nhãn và đơn vị rõ ràng.",
+        "Biểu đồ có nội dung tóm tắt bằng chữ.",
+        "Bảng có tiêu đề cột và cuộn ngang được khi cần."
+      ],
+      "mentor": {
+        "name": "Minh Thư",
+        "role": "Product Designer & UI Engineer",
+        "initials": "MT",
+        "experience": "7 năm xây dựng Design System cho sản phẩm SaaS B2B"
+      },
+      "categoryId": "dashboard-quan-tri",
+      "mentorId": "minh-thu",
+      "projectUrl": "https://preview.tabler.io/",
+      "repositoryUrl": "https://github.com/tabler/tabler"
+    },
+    {
+      "id": "product-launch",
+      "title": "Vite",
+      "category": "Landing Page",
+      "image": "/images/projects/vite/home.webp",
+      "gallery": [
+        {
+          "label": "Trang giới thiệu Vite",
+          "src": "/images/projects/vite/home.webp",
+          "sourceUrl": "https://vite.dev/"
+        },
+        {
+          "label": "Hướng dẫn bắt đầu",
+          "src": "/images/projects/vite/guide.webp",
+          "sourceUrl": "https://vite.dev/guide/"
+        },
+        {
+          "label": "Danh mục plugin",
+          "src": "/images/projects/vite/plugins.webp",
+          "sourceUrl": "https://vite.dev/plugins/"
+        },
+        {
+          "label": "Tin tức và bài viết",
+          "src": "/images/projects/vite/blog.webp",
+          "sourceUrl": "https://vite.dev/blog"
+        }
+      ],
+      "duration": "4 giờ thực hành",
+      "durationHours": 4,
+      "level": "Cơ bản",
+      "techStack": "Vue 3 · VitePress",
+      "tags": [
+        "Vue 3",
+        "VitePress",
+        "Responsive"
+      ],
+      "badgeText": "Dự án mới",
+      "views": 3560,
+      "viewsText": "3.6k",
+      "isNew": true,
+      "isPopular": false,
+      "format": "Phù hợp người mới · Có video hướng dẫn",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Desktop · Tablet · Mobile",
+      "shortDesc": "Website chính thức của Vite giới thiệu công cụ build cho web và dẫn người đọc tới hướng dẫn, plugin và tin phát hành.",
+      "overview": "Theo dõi cách trang chủ Vite giới thiệu sản phẩm trước khi dẫn người dùng đến tài liệu. So sánh bố cục trang giới thiệu với trang hướng dẫn và danh sách bài viết.",
+      "highlights": [
+        "Đặt lời giới thiệu sản phẩm và đường dẫn bắt đầu ở đầu trang.",
+        "Phân biệt điều hướng tài liệu, plugin và tin phát hành."
+      ],
+      "codeSnippet": "<header class=\"product-hero\">\n  <h1>{{ product.name }}</h1>\n  <p>{{ product.summary }}</p>\n  <a :href=\"product.guideUrl\">Bắt đầu</a>\n</header>",
+      "checklist": [
+        "Trang có một tiêu đề chính.",
+        "Nút bắt đầu dẫn đến hướng dẫn.",
+        "Các liên kết vẫn dùng được bằng bàn phím."
+      ],
+      "mentor": {
+        "name": "Quốc Bảo",
+        "role": "Lead Frontend Instructor",
+        "initials": "QB",
+        "experience": "8 năm giảng dạy HTML/CSS hiện đại và tối ưu UI Conversion"
+      },
+      "categoryId": "landing-page",
+      "mentorId": "quoc-bao",
+      "projectUrl": "https://vite.dev/",
+      "repositoryUrl": "https://github.com/vitejs/vite"
+    },
+    {
+      "id": "lms-classroom",
+      "title": "The Odin Project",
+      "category": "Giáo dục & LMS",
+      "image": "/images/projects/odin/home.webp",
+      "gallery": [
+        {
+          "label": "Trang chủ học lập trình",
+          "src": "/images/projects/odin/home.webp",
+          "sourceUrl": "https://www.theodinproject.com/"
+        },
+        {
+          "label": "Các lộ trình học",
+          "src": "/images/projects/odin/paths.webp",
+          "sourceUrl": "https://www.theodinproject.com/paths"
+        },
+        {
+          "label": "Nội dung khóa Foundations",
+          "src": "/images/projects/odin/course.webp",
+          "sourceUrl": "https://www.theodinproject.com/paths/foundations/courses/foundations"
+        },
+        {
+          "label": "Bài học về cách hoạt động của web",
+          "src": "/images/projects/odin/lesson.webp",
+          "sourceUrl": "https://www.theodinproject.com/lessons/foundations-how-does-the-web-work"
+        }
+      ],
+      "duration": "7 giờ thực hành",
+      "durationHours": 7,
+      "level": "Trung cấp",
+      "techStack": "Ruby on Rails · Tailwind CSS",
+      "tags": [
+        "Ruby on Rails",
+        "Tailwind CSS",
+        "Responsive"
+      ],
+      "badgeText": "Xem nhiều nhất",
+      "views": 6240,
+      "viewsText": "6.2k",
+      "isNew": false,
+      "isPopular": true,
+      "format": "Workshop Thực chiến · Kèm Figma File",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Desktop · Tablet · Mobile",
+      "shortDesc": "Nền tảng học lập trình miễn phí. Người học chọn lộ trình, mở khóa Foundations và đọc từng bài học trên web.",
+      "overview": "Khảo sát cách The Odin Project chia chương trình thành lộ trình, khóa học và bài học. Khi thực hành, hãy làm cho người học dễ nhận ra mình đang ở đâu và cần đọc gì tiếp theo.",
+      "highlights": [
+        "Tách lộ trình, khóa học và bài học thành ba cấp.",
+        "Bố trí mục lục cạnh nội dung để người học chuyển phần."
+      ],
+      "codeSnippet": "<nav aria-label=\"Mục lục bài học\">\n  <a v-for=\"part in sections\" :key=\"part.id\" :href=\"`#${part.id}`\">\n    {{ part.title }}\n  </a>\n</nav>\n<article v-for=\"part in sections\" :id=\"part.id\" :key=\"part.id\">\n  <h2>{{ part.title }}</h2>\n  <p>{{ part.text }}</p>\n</article>",
+      "checklist": [
+        "Người học nhận ra khóa hiện tại từ trang bài học.",
+        "Các mục trong mục lục dẫn đúng phần.",
+        "Nội dung bài học dễ đọc trên điện thoại."
+      ],
+      "mentor": {
+        "name": "Hoàng Anh",
+        "role": "Senior Frontend Engineer · Mentor UI Architecture",
+        "initials": "HA",
+        "experience": "10 năm thiết kế & xây dựng giao diện Web Production"
+      },
+      "categoryId": "giao-duc-lms",
+      "mentorId": "hoang-anh",
+      "projectUrl": "https://www.theodinproject.com/",
+      "repositoryUrl": "https://github.com/TheOdinProject/theodinproject"
+    },
+    {
+      "id": "workshop-booking",
+      "title": "Easy!Appointments",
+      "category": "Đặt lịch & Dịch vụ",
+      "image": "/images/projects/easyappointments/calendar.webp",
+      "gallery": [
+        {
+          "label": "Lịch làm việc của nhiều nhân viên",
+          "src": "/images/projects/easyappointments/calendar.webp",
+          "sourceUrl": "https://easyappointments.org/screenshots/calendar-table.webp"
+        },
+        {
+          "label": "Biểu mẫu chỉnh sửa cuộc hẹn",
+          "src": "/images/projects/easyappointments/editor.webp",
+          "sourceUrl": "https://easyappointments.org/screenshots/appointment-editor.webp"
+        },
+        {
+          "label": "Cấu hình giờ làm việc trong tuần",
+          "src": "/images/projects/easyappointments/hours.webp",
+          "sourceUrl": "https://easyappointments.org/screenshots/working-plan.webp"
+        },
+        {
+          "label": "Giờ nghỉ và các ngoại lệ",
+          "src": "/images/projects/easyappointments/breaks.webp",
+          "sourceUrl": "https://easyappointments.org/screenshots/breaks-exceptions.webp"
+        }
+      ],
+      "duration": "6.5 giờ thực hành",
+      "durationHours": 6.5,
+      "level": "Cơ bản",
+      "techStack": "PHP · JavaScript",
+      "tags": [
+        "PHP",
+        "JavaScript",
+        "Responsive"
+      ],
+      "badgeText": "Xem nhiều nhất",
+      "views": 5410,
+      "viewsText": "5.4k",
+      "isNew": false,
+      "isPopular": true,
+      "format": "Miễn phí Blueprint · Có buổi Live Q&A",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Desktop · Tablet · Mobile",
+      "shortDesc": "Ứng dụng đặt lịch tự lưu trữ với lịch theo nhân viên, biểu mẫu chỉnh sửa cuộc hẹn và cấu hình giờ làm việc.",
+      "overview": "Xem bộ ảnh giao diện do Easy!Appointments công bố. Bài thực hành tập trung vào cách phân biệt giờ trống, giờ nghỉ và cuộc hẹn trong lịch của từng nhân viên.",
+      "highlights": [
+        "Đọc lịch theo nhân viên và khoảng thời gian.",
+        "Phân biệt giờ mở, giờ nghỉ và các khoảng ngoại lệ."
+      ],
+      "codeSnippet": "<div class=\"booking-slots\">\n  <button\n    v-for=\"slot in availableSlots\"\n    :key=\"slot.time\"\n    :class=\"['slot-pill', { active: selectedTime === slot.time }]\"\n    :disabled=\"slot.seatsLeft === 0\"\n    @click=\"selectedTime = slot.time\"\n  >\n    {{ slot.time }} · Còn {{ slot.seatsLeft }} chỗ\n  </button>\n</div>",
+      "checklist": [
+        "Giờ bắt đầu và kết thúc đều có nhãn.",
+        "Khung nghỉ có dấu hiệu nhận biết ngoài màu sắc.",
+        "Biểu mẫu kiểm tra giờ kết thúc sau giờ bắt đầu."
+      ],
+      "mentor": {
+        "name": "Minh Thư",
+        "role": "Product Designer & UI Engineer",
+        "initials": "MT",
+        "experience": "7 năm xây dựng Design System cho sản phẩm SaaS B2B"
+      },
+      "categoryId": "dat-lich-dich-vu",
+      "mentorId": "minh-thu",
+      "projectUrl": "https://easyappointments.org/features/",
+      "repositoryUrl": "https://github.com/alextselegidis/easyappointments"
+    },
+    {
+      "id": "dev-portfolio",
+      "title": "Freelancer của Start Bootstrap",
+      "category": "Portfolio & Blog",
+      "image": "/images/projects/freelancer/portfolio.webp",
+      "gallery": [
+        {
+          "label": "Phần giới thiệu portfolio",
+          "src": "/images/projects/freelancer/home.webp",
+          "sourceUrl": "https://startbootstrap.github.io/startbootstrap-freelancer/"
+        },
+        {
+          "label": "Lưới tác phẩm minh họa",
+          "src": "/images/projects/freelancer/portfolio.webp",
+          "sourceUrl": "https://startbootstrap.github.io/startbootstrap-freelancer/#portfolio"
+        },
+        {
+          "label": "Chi tiết tác phẩm Log Cabin",
+          "src": "/images/projects/freelancer/work.webp",
+          "sourceUrl": "https://startbootstrap.github.io/startbootstrap-freelancer/#portfolio"
+        },
+        {
+          "label": "Biểu mẫu liên hệ",
+          "src": "/images/projects/freelancer/contact.webp",
+          "sourceUrl": "https://startbootstrap.github.io/startbootstrap-freelancer/#contact"
+        }
+      ],
+      "duration": "4.5 giờ thực hành",
+      "durationHours": 4.5,
+      "level": "Cơ bản",
+      "techStack": "Bootstrap · HTML/CSS",
+      "tags": [
+        "Bootstrap",
+        "HTML/CSS",
+        "Responsive"
+      ],
+      "badgeText": "Phổ biến",
+      "views": 4920,
+      "viewsText": "4.9k",
+      "isNew": false,
+      "isPopular": true,
+      "format": "Dự án đầu tay khuyên dùng",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Desktop · Tablet · Mobile",
+      "shortDesc": "Portfolio một trang của Start Bootstrap có lưới tác phẩm, phần giới thiệu và biểu mẫu liên hệ.",
+      "overview": "Quan sát cách Freelancer tổ chức nội dung trên một trang và mở thông tin tác phẩm ngay từ lưới ảnh. Bài thực hành tập trung vào điều hướng theo mục và trở lại đúng vị trí sau khi đóng tác phẩm.",
+      "highlights": [
+        "Tạo điều hướng theo từng vùng trên một trang.",
+        "Mở tác phẩm từ lưới ảnh và đưa tiêu điểm trở lại khi đóng."
+      ],
+      "codeSnippet": ".bento-portfolio {\n  display: grid;\n  grid-template-columns: repeat(12, minmax(0, 1fr));\n  gap: 20px;\n}\n.bento-card:hover {\n  transform: translateY(-4px);\n  border-color: var(--brand-primary);\n}",
+      "checklist": [
+        "Các liên kết điều hướng đến đúng phần.",
+        "Có thể mở và đóng tác phẩm bằng bàn phím.",
+        "Biểu mẫu liên hệ có nhãn cho từng trường."
+      ],
+      "mentor": {
+        "name": "Quốc Bảo",
+        "role": "Lead Frontend Instructor",
+        "initials": "QB",
+        "experience": "8 năm giảng dạy HTML/CSS hiện đại và tối ưu UI Conversion"
+      },
+      "categoryId": "portfolio-blog",
+      "mentorId": "quoc-bao",
+      "projectUrl": "https://startbootstrap.github.io/startbootstrap-freelancer/",
+      "repositoryUrl": "https://github.com/StartBootstrap/startbootstrap-freelancer"
+    },
+    {
+      "id": "tech-editorial",
+      "title": "AstroPaper",
+      "category": "Portfolio & Blog",
+      "image": "/images/projects/astropaper/article.webp",
+      "gallery": [
+        {
+          "label": "Trang chủ và bài viết nổi bật",
+          "src": "/images/projects/astropaper/home.webp",
+          "sourceUrl": "https://astro-paper.pages.dev/"
+        },
+        {
+          "label": "Danh sách bài viết",
+          "src": "/images/projects/astropaper/posts.webp",
+          "sourceUrl": "https://astro-paper.pages.dev/posts/"
+        },
+        {
+          "label": "Các thẻ chủ đề",
+          "src": "/images/projects/astropaper/tags.webp",
+          "sourceUrl": "https://astro-paper.pages.dev/tags/"
+        },
+        {
+          "label": "Bài hướng dẫn thêm bài viết",
+          "src": "/images/projects/astropaper/article.webp",
+          "sourceUrl": "https://astro-paper.pages.dev/posts/adding-new-posts-in-astropaper-theme/"
+        }
+      ],
+      "duration": "5 giờ thực hành",
+      "durationHours": 5,
+      "level": "Cơ bản",
+      "techStack": "Astro · TypeScript",
+      "tags": [
+        "Astro",
+        "TypeScript",
+        "Responsive"
+      ],
+      "badgeText": "Cơ bản",
+      "views": 3740,
+      "viewsText": "3.7k",
+      "isNew": false,
+      "isPopular": false,
+      "format": "Tự học cùng tài liệu chuẩn",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Desktop · Tablet · Mobile",
+      "shortDesc": "Giao diện blog mã nguồn mở viết bằng Astro. Người đọc có thể duyệt bài nổi bật, xem các thẻ chủ đề và đọc bài hướng dẫn.",
+      "overview": "Dùng AstroPaper để xem cách một blog kỹ thuật sắp xếp bài viết, gắn thẻ và trình bày nội dung dài. Thử tìm cùng một bài qua danh sách bài viết và qua chủ đề.",
+      "highlights": [
+        "Phân biệt tiêu đề, ngày đăng và phần giới thiệu bài.",
+        "Liên kết bài viết với danh sách chủ đề."
+      ],
+      "codeSnippet": ".article-prose {\n  max-width: 68ch;\n  margin-inline: auto;\n  font-size: 16.5px;\n  line-height: 1.78;\n  color: var(--text-secondary);\n}",
+      "checklist": [
+        "Tiêu đề bài viết dẫn tới đúng nội dung.",
+        "Các thẻ chủ đề có thể dùng bằng bàn phím.",
+        "Độ dài dòng đọc phù hợp trên cả máy tính và điện thoại."
+      ],
+      "mentor": {
+        "name": "Quốc Bảo",
+        "role": "Lead Frontend Instructor",
+        "initials": "QB",
+        "experience": "8 năm giảng dạy HTML/CSS hiện đại và tối ưu UI Conversion"
+      },
+      "categoryId": "portfolio-blog",
+      "mentorId": "quoc-bao",
+      "projectUrl": "https://astro-paper.pages.dev/",
+      "repositoryUrl": "https://github.com/satnaing/astro-paper"
+    },
+    {
+      "id": "design-system-kit",
+      "title": "Bootstrap Examples",
+      "category": "Dashboard & Quản trị",
+      "image": "/images/projects/bootstrap/examples.webp",
+      "gallery": [
+        {
+          "label": "Thư viện ví dụ Bootstrap",
+          "src": "/images/projects/bootstrap/examples.webp",
+          "sourceUrl": "https://getbootstrap.com/docs/5.3/examples/"
+        },
+        {
+          "label": "Các mẫu phần mở đầu trang",
+          "src": "/images/projects/bootstrap/heroes.webp",
+          "sourceUrl": "https://getbootstrap.com/docs/5.3/examples/heroes/"
+        },
+        {
+          "label": "Các thanh điều hướng bên",
+          "src": "/images/projects/bootstrap/sidebars.webp",
+          "sourceUrl": "https://getbootstrap.com/docs/5.3/examples/sidebars/"
+        },
+        {
+          "label": "Các mẫu hộp thoại",
+          "src": "/images/projects/bootstrap/modals.webp",
+          "sourceUrl": "https://getbootstrap.com/docs/5.3/examples/modals/"
+        }
+      ],
+      "duration": "10 giờ thực hành",
+      "durationHours": 10,
+      "level": "Nâng cao",
+      "techStack": "Bootstrap · Sass",
+      "tags": [
+        "Bootstrap",
+        "Sass",
+        "Responsive"
+      ],
+      "badgeText": "Nâng cao",
+      "views": 4180,
+      "viewsText": "4.2k",
+      "isNew": true,
+      "isPopular": false,
+      "format": "Track Chuyên sâu · Review 1:1",
+      "screensCount": "4 ảnh giao diện",
+      "breakpoints": "Full Design Token Matrix",
+      "shortDesc": "Thư viện ví dụ chính thức của Bootstrap 5.3, từ khối tiêu đề và điều hướng đến các mẫu hộp thoại.",
+      "overview": "Mở từng ví dụ để đối chiếu cách Bootstrap kết hợp các thành phần chuẩn. Chọn một mẫu để thực hành điều chỉnh khoảng cách và bố cục mà vẫn giữ được điều hướng bàn phím.",
+      "highlights": [
+        "So sánh cách bố trí hero, sidebar và modal.",
+        "Dùng lại các lớp giao diện giữa nhiều ví dụ."
+      ],
+      "codeSnippet": ":root {\n  --brand-primary: #4f46e5;\n  --bg-surface: #ffffff;\n  --border-subtle: rgba(15, 23, 42, 0.08);\n}\n[data-theme=\"dark\"] {\n  --brand-primary: #6366f1;\n  --bg-surface: #111827;\n  --border-subtle: rgba(255, 255, 255, 0.09);\n}",
+      "checklist": [
+        "Nút gọi hành động có nhãn rõ ràng.",
+        "Thanh điều hướng thể hiện mục đang chọn.",
+        "Khi mở hộp thoại, tiêu điểm nằm trong hộp thoại."
+      ],
+      "mentor": {
+        "name": "Minh Thư",
+        "role": "Product Designer & UI Engineer",
+        "initials": "MT",
+        "experience": "7 năm xây dựng Design System cho sản phẩm SaaS B2B"
+      },
+      "categoryId": "dashboard-quan-tri",
+      "mentorId": "minh-thu",
+      "projectUrl": "https://getbootstrap.com/docs/5.3/examples/",
+      "repositoryUrl": "https://github.com/twbs/bootstrap"
+    }
+  ],
+  "mentors": [
+    {
+      "id": "hoang-anh",
+      "name": "Hoàng Anh",
+      "initials": "HA",
+      "role": "Senior Frontend Engineer · Co-founder WebCraft",
+      "bio": "10+ năm xây dựng kiến trúc Frontend cho các nền tảng thương mại điện tử và EdTech. Trực tiếp review code và cấu trúc component cho học viên.",
+      "tags": [
+        "Vue 3 Architecture",
+        "CSS Grid",
+        "Web Performance"
+      ]
+    },
+    {
+      "id": "minh-thu",
+      "name": "Minh Thư",
+      "initials": "MT",
+      "role": "Design Systems Lead",
+      "bio": "Chuyên gia chuyển hóa bản thiết kế Figma thành giao diện web có độ chính xác pixel, đảm bảo hệ thống màu sắc và khả năng tiếp cận.",
+      "tags": [
+        "Design Tokens",
+        "Figma-to-Code",
+        "SaaS UI"
+      ]
+    },
+    {
+      "id": "quoc-bao",
+      "name": "Quốc Bảo",
+      "initials": "QB",
+      "role": "Lead Frontend Instructor",
+      "bio": "Từng hướng dẫn hơn 1.500 học viên xây dựng Portfolio cá nhân và trang web đầu tay chuẩn Semantic HTML5, Responsive đa thiết bị.",
+      "tags": [
+        "Modern CSS",
+        "Responsive UI",
+        "Typography"
+      ]
+    }
+  ],
+  "workshopSessions": [
+    {
+      "id": "session-grid-saas",
+      "title": "Lab Cuối Tuần: Xây Dashboard SaaS chuẩn Lưới 12 Cột",
+      "date": "Thứ 7, 14/12 · 09:00 – 12:00",
+      "format": "Offline Studio Q.1 & Online Meet",
+      "mentor": "Minh Thư",
+      "level": "Trung cấp",
+      "takenSeats": 16,
+      "totalSeats": 20,
+      "projectId": "saas-analytics",
+      "mentorId": "minh-thu"
+    },
+    {
+      "id": "session-ecommerce-ux",
+      "title": "Workshop Thực Hành: Giao diện Thương mại điện tử & Cart UX",
+      "date": "Chủ Nhật, 15/12 · 14:00 – 17:30",
+      "format": "Offline Studio Q.1",
+      "mentor": "Hoàng Anh",
+      "level": "Cơ bản",
+      "takenSeats": 14,
+      "totalSeats": 20,
+      "projectId": "ecommerce-minimal",
+      "mentorId": "hoang-anh"
+    },
+    {
+      "id": "session-landing-bento",
+      "title": "Sprint 4 Giờ: Thiết kế Landing Page Bento Grid Hiện Đại",
+      "date": "Thứ 4, 18/12 · 19:00 – 21:30",
+      "format": "Online Live Coding",
+      "mentor": "Quốc Bảo",
+      "level": "Cơ bản",
+      "takenSeats": 22,
+      "totalSeats": 30,
+      "projectId": "product-launch",
+      "mentorId": "quoc-bao"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track-01",
+      "step": "Track 01",
+      "title": "Nền tảng Layout & Modern CSS",
+      "duration": "4 tuần · 4 dự án thực hành",
+      "desc": "Làm chủ hệ thống lưới 12 cột, Flexbox, Responsive Breakpoints, Typography và cách phân tích bản thiết kế Figma trước khi code.",
+      "outcomes": [
+        "Landing Page Sản phẩm",
+        "Portfolio Cá nhân",
+        "Blog Công nghệ"
+      ]
+    },
+    {
+      "id": "track-02",
+      "step": "Track 02",
+      "title": "Frontend Component với Vue 3",
+      "duration": "6 tuần · 4 dự án thực hành",
+      "desc": "Tách giao diện thành các Component độc lập, quản lý trạng thái bộ lọc, giỏ hàng, form đặt lịch và tương tác mượt mà.",
+      "outcomes": [
+        "Website Bán hàng",
+        "Đặt lịch Workshop",
+        "Nền tảng LMS"
+      ]
+    },
+    {
+      "id": "track-03",
+      "step": "Track 03",
+      "title": "Product UI Engineering & Design System",
+      "duration": "6 tuần · 3 dự án chuyên sâu",
+      "desc": "Xây dựng Dashboard quản trị SaaS, thiết kế bộ biến Light/Dark Theme, tối ưu hiệu năng và quy trình review code 1:1.",
+      "outcomes": [
+        "Dashboard SaaS",
+        "UI Design System Kit",
+        "Live Review 1:1"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "q": "Xưởng thực hành Website WebCraft hoạt động theo mô hình như thế nào?",
+      "a": "Khác với các khóa học chỉ xem video thụ động, tại WebCraft bạn chọn một đề tài website thực tế từ thư viện, nhận bản đặc tả giao diện (Spec & Starter), tự tay lắp ghép giao diện trên hệ thống lưới 12 cột và tham gia các buổi Lab cuối tuần hoặc Online để Mentor góp ý trực tiếp từng dòng CSS/Component."
+    },
+    {
+      "id": "faq-2",
+      "q": "Người mới bắt đầu chưa biết nhiều về Vue 3 có tham gia được không?",
+      "a": "Hoàn toàn được. Chúng tôi phân loại rõ các dự án theo cấp độ Cơ bản (chỉ cần HTML5/CSS3), Trung cấp (Vue 3 & quản lý state giao diện) và Nâng cao (Design System). Bạn có thể bắt đầu ngay với Landing Page hoặc Portfolio."
+    },
+    {
+      "id": "faq-3",
+      "q": "Tôi có được sử dụng các dự án hoàn thành tại xưởng vào Portfolio xin việc không?",
+      "a": "Có. Mọi sản phẩm bạn tự tay hoàn thiện tại xưởng đều được Mentor gợi ý cách trình bày Case Study, tối ưu Responsive và deploy live lên web để bổ sung vào Portfolio cá nhân."
+    },
+    {
+      "id": "faq-4",
+      "q": "Tôi có thể tham gia thực hành trực tiếp tại không gian xưởng hay học từ xa?",
+      "a": "WebCraft hỗ trợ mô hình Hybrid: bạn có thể ghé không gian Studio tại Quận 1 (TP.HCM) vào các buổi Workshop cuối tuần để làm việc nhóm cùng Mentor, hoặc tham gia phòng Live Coding trực tuyến qua Google Meet."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "tran-ngoc",
+      "name": "Trần Ngọc",
+      "initials": "TN",
+      "description": "Frontend Fresher · Học viên Cohort 08",
+      "rating": 5,
+      "quote": "Mentor chỉ ra chính xác lỗi layout và cách tách component. Sau buổi học, tôi có thêm một dự án portfolio hoàn chỉnh để demo."
+    },
+    {
+      "id": "minh-anh",
+      "name": "Minh Anh",
+      "initials": "MA",
+      "description": "UI Developer · Học viên Cohort 07",
+      "rating": 5,
+      "quote": "Mình thích cách xưởng yêu cầu làm theo đặc tả thay vì copy code. Dự án SaaS Dashboard giúp mình tự tin hơn khi phỏng vấn."
+    },
+    {
+      "id": "quoc-huy",
+      "name": "Quốc Huy",
+      "initials": "QH",
+      "description": "Web Designer · Học viên Cohort 06",
+      "rating": 5,
+      "quote": "Buổi Mentor Review rất cụ thể: màu sắc, spacing, responsive và accessibility đều được kiểm tra từng phần."
+    }
+  ],
+  "bookings": [],
+  "savedProjects": [],
+  "newsletterSubscriptions": [],
+  "sessions": {
+    "718e175aa0d75dd4df69839c01bc83e9bfa5cf6bb91b197cc1476f9c7e769547": {
+      "userId": "user-admin",
+      "email": "admin@gmail.com",
+      "role": "admin",
+      "expires": 1797578599941
+    }
+  },
+  "projectImages": []
+}

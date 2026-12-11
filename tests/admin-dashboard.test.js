@@ -5,10 +5,12 @@ import { createSSRApp } from 'vue'
 import { createMemoryHistory } from 'vue-router'
 import { renderToString } from 'vue/server-renderer'
 
+import { readFileSync } from 'node:fs'
+const fixture = JSON.parse(readFileSync(new URL('../db.json', import.meta.url), 'utf8'))
+
 test('dashboard totals and workshop rows match the catalog', async (t) => {
-  process.env.WEBCRAFT_DB = ':memory:'
   t.mock.method(globalThis, 'fetch', async (path) => {
-    assert.equal(path, '/api/admin/session')
+    if (path !== '/api/admin/session') return Response.json(fixture[path.slice(5)])
     return Response.json({ user: { email: 'admin@example.test', role: 'admin' } })
   })
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
@@ -21,9 +23,15 @@ test('dashboard totals and workshop rows match the catalog', async (t) => {
   const { PROJECTS, WORKSHOP_SESSIONS } = await vite.ssrLoadModule('/src/data/projects.js')
   const html = await renderToString(app)
   assert.match(html, /href="\/"/)
-  const booked = WORKSHOP_SESSIONS.reduce((sum, session) => sum + session.takenSeats, 0)
-  const seats = WORKSHOP_SESSIONS.reduce((sum, session) => sum + session.totalSeats, 0)
+  const header = html.split('</header>')[0]
+  assert.ok(header.split('</nav>')[0].includes('href="/admin"'))
+  assert.ok(header.split('class="nav-actions"')[1].includes('Đăng xuất'))
+  assert.equal(html.split('Đăng xuất').length - 1, 1)
+  const scheduled = WORKSHOP_SESSIONS.filter(s => s.status !== 'cancelled')
+  const booked = scheduled.reduce((sum, session) => sum + session.takenSeats, 0)
+  const seats = scheduled.reduce((sum, session) => sum + session.totalSeats, 0)
 
+  assert.ok(html.includes('Tạo buổi học'))
   assert.ok(html.includes(`>${booked} chỗ</dd>`))
   assert.ok(html.includes(`>${seats - booked} chỗ</dd>`))
   assert.ok(html.includes(`>${PROJECTS.length} dự án</span>`))

@@ -189,7 +189,7 @@ const onlySaved = ref(false)
 const sortBy = ref('featured')
 
 const levels = ['Tất cả', 'Cơ bản', 'Trung cấp', 'Nâng cao']
-const techTags = ['Tất cả', 'Vue 3', 'HTML/CSS', 'Grid 12 cột', 'Responsive']
+const techTags = ['Tất cả', ...new Set(PROJECTS.flatMap(project => project.tags))]
 
 const hasActiveFilters = computed(
   () =>
